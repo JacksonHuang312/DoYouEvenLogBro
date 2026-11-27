@@ -920,3 +920,10 @@ Jackson noticed that shipping the revamp would leave every pre-RPG screen in the
 
 ### 13.36 Next.js 16.4.2 to 16.4.6 (2026-11-27)
 Next.js's development overlay reported that 16.4.2 "is affected by a known security vulnerability"; its badge also covered the replay's Speed button and failed that e2e test. Upgraded `next` and `eslint-config-next` to the patch release 16.4.6 (pinned). No code changes were needed; lint, `tsc`, vitest, a production build and the whole e2e suite (74) pass, and the warning is gone. `npm audit` still lists issues inside the Firebase client SDK's own dependencies (`@grpc/grpc-js` and others); its only offered fix is a downgrade to Firebase 9, so they were left for a Firebase release that fixes them.
+
+### 13.37 Settings in the RPG layout (built 2026-11-27)
+Phase 8 (9.1), screen by screen: the first screen whose layout, not just its colours, now matches Battle, Hero and Quests.
+- **Header:** the RPG tab header (big uppercase title over a hairline, the avatar menu on the right), with a small "‹ Profile" back link as its top line in place of the old centred iOS-style bar.
+- **Sections, not boxes:** the filled grey cards are gone. Each group is an uppercase Barlow heading over full-width rows on hairlines: the profile photo row, About me, **General** (a new heading over the untitled block: username, weight unit, set effort, private account, skip fight confirmations), Notifications, Appearance, Sign-in methods; Sign out is an outlined button at the end.
+- **Controls:** lb / kg and RPE / RIR are plain text choices, underlined when picked (like Hero's 1W / 1M / 1Y). The tick boxes are still real checkboxes, drawn as the square box of the Breaks panel; Dark / Light use the same box. Buttons and fields use the RPG primary (light fill), secondary (outline) and field styles; error text uses the RPG red. The shared classes are in `src/components/settingsUi.ts`.
+- Nothing about what Settings does changed. Checked at 390px in dark and light mode (no overflow, every control at least 44px tall), with the username and About me forms open; lint, `tsc`, vitest and the effort, notify and battle e2e specs pass.

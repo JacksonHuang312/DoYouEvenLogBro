@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CHECK, HINT, ROW, ROWS, SECONDARY, SECTION, SECTION_HEAD } from "@/components/settingsUi";
 import { errorDialog } from "@/lib/dialog";
 import { NOTIFY_TEXT, NOTIFY_TYPES, prefsOf, tokenKey, type NotifyType } from "@/lib/game/notify";
 import { disableNotifications, enableNotifications, sendTestNotification, setNotifyPrefs } from "@/lib/gameApi";
@@ -67,24 +68,24 @@ export function NotificationSettings({ uid }: { uid: string }) {
         : "About once a day, around 10 in the morning Eastern time. Each device is switched on separately.";
 
   return (
-    <section>
-      <h2 className="mb-2 px-1 text-footnote uppercase text-muted">Notifications</h2>
-      <div className="divide-y divide-line rounded-xl bg-surface">
-        <label className="flex min-h-11 items-center justify-between gap-3 p-4">
+    <section className={SECTION}>
+      <h2 className={SECTION_HEAD}>Notifications</h2>
+      <div className={ROWS}>
+        <label className={ROW}>
           <span>
             Notifications on this device
-            <span className="block text-xs text-muted">{note}</span>
+            <span className={HINT}>{note}</span>
           </span>
           <input
             type="checkbox"
             checked={deviceOn}
             disabled={off || (support !== "ok" && !deviceOn)}
             onChange={(e) => void toggleDevice(e.target.checked)}
-            className="h-5 w-5 shrink-0 accent-accent"
+            className={CHECK}
           />
         </label>
         {deviceOn && (
-          <div className="flex flex-col gap-2 p-4">
+          <div className="flex flex-col gap-2 px-5 py-3">
             <button
               onClick={() =>
                 void run(async () => {
@@ -98,29 +99,29 @@ export function NotificationSettings({ uid }: { uid: string }) {
                 })
               }
               disabled={off}
-              className="min-h-11 rounded-lg bg-surface-2 px-4 text-sm font-medium disabled:opacity-40"
+              className={SECONDARY}
             >
               Send a test notification
             </button>
             {tested && (
-              <p role="status" className="text-xs text-muted">
+              <p role="status" className="text-[11px] leading-snug text-rpg-muted">
                 {tested}
               </p>
             )}
           </div>
         )}
         {NOTIFY_TYPES.map((type: NotifyType) => (
-          <label key={type} className={`flex min-h-11 items-center justify-between gap-3 p-4 ${doc?.enabled ? "" : "opacity-50"}`}>
+          <label key={type} className={`${ROW} ${doc?.enabled ? "" : "opacity-50"}`}>
             <span>
               {NOTIFY_TEXT[type].label}
-              <span className="block text-xs text-muted">&ldquo;{NOTIFY_TEXT[type].title}&rdquo;</span>
+              <span className={HINT}>&ldquo;{NOTIFY_TEXT[type].title}&rdquo;</span>
             </span>
             <input
               type="checkbox"
               checked={prefs[type]}
               disabled={off || !doc?.enabled}
               onChange={(e) => void run(() => setNotifyPrefs({ [type]: e.target.checked }))}
-              className="h-5 w-5 shrink-0 accent-accent"
+              className={CHECK}
             />
           </label>
         ))}
