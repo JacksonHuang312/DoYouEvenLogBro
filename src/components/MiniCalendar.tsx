@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { RailCard } from "@/components/ui";
+import { SECTION, SECTION_HEAD } from "@/components/settingsUi";
 import { workoutPath } from "@/lib/social";
 import type { UserProfile, Workout } from "@/lib/types";
 import { useWorkouts } from "@/lib/useWorkouts";
@@ -49,23 +49,23 @@ export function MiniCalendar({ profile, isMe }: { profile: UserProfile; isMe: bo
   const canGoBack = month > firstMonth;
 
   return (
-    <RailCard className="max-lg:pt-4">
-      <h2 className="mb-3 font-semibold">
+    <section className={`${SECTION} pb-4`}>
+      <h2 className={SECTION_HEAD}>
         {isMe ? (
-          <Link href="/profile/calendar" className="inline-flex items-center gap-1">
-            Calendar <ChevronRight size={18} className="text-muted" />
+          <Link href="/profile/calendar" className="-my-2 inline-flex min-h-11 items-center gap-1">
+            Calendar <ChevronRight size={18} className="text-rpg-muted" />
           </Link>
         ) : (
           "Calendar"
         )}
       </h2>
 
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex items-center justify-between px-3 text-sm">
         <button
           onClick={() => setOffset(offset + 1)}
           disabled={!canGoBack}
           aria-label="Previous month"
-          className="rounded-full p-1.5 text-muted hover:bg-surface-2 disabled:invisible"
+          className="flex h-11 w-11 items-center justify-center text-rpg-muted disabled:invisible"
         >
           <ChevronLeft size={20} />
         </button>
@@ -74,15 +74,15 @@ export function MiniCalendar({ profile, isMe }: { profile: UserProfile; isMe: bo
           onClick={() => setOffset(offset - 1)}
           disabled={offset === 0}
           aria-label="Next month"
-          className="rounded-full p-1.5 text-muted hover:bg-surface-2 disabled:invisible"
+          className="flex h-11 w-11 items-center justify-center text-rpg-muted disabled:invisible"
         >
           <ChevronRight size={20} />
         </button>
       </div>
 
-      <div className="grid grid-cols-7 gap-y-1.5 text-center">
+      <div className="grid grid-cols-7 gap-y-1.5 px-3 text-center">
         {WEEKDAYS.map((d, i) => (
-          <span key={i} className="pb-1 text-sm text-muted">
+          <span key={i} className="pb-1 text-[11px] text-rpg-muted">
             {d}
           </span>
         ))}
@@ -104,8 +104,8 @@ export function MiniCalendar({ profile, isMe }: { profile: UserProfile; isMe: bo
                 title={label}
                 aria-current={isToday ? "date" : undefined}
                 // Today with a workout: the filled circle plus a ring around it, set apart by a gap
-                // in the card's color (the page's on phones, where the card has no background).
-                className={`${circle} bg-accent font-medium text-on-accent ${isToday ? "ring-2 ring-accent ring-offset-2 ring-offset-canvas lg:ring-offset-surface" : ""}`}
+                // in the page colour.
+                className={`${circle} bg-accent font-medium text-on-accent ${isToday ? "ring-2 ring-accent ring-offset-2 ring-offset-rpg-bg" : ""}`}
               >
                 {date.getDate()}
               </Link>
@@ -123,6 +123,6 @@ export function MiniCalendar({ profile, isMe }: { profile: UserProfile; isMe: bo
           );
         })}
       </div>
-    </RailCard>
+    </section>
   );
 }

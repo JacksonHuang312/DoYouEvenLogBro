@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronLeft, Dumbbell, Lock, UserPlus } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Dumbbell, Lock, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -15,8 +15,11 @@ import {
 } from "@/components/ActivityChart";
 import { useProfile } from "@/components/AuthProvider";
 import { MiniCalendar } from "@/components/MiniCalendar";
+import { RpgScreen } from "@/components/rpg/RpgScreen";
+import { TabHeader } from "@/components/rpg/TabHeader";
+import { SECTION, SECTION_HEAD, tab } from "@/components/settingsUi";
 import { Spinner } from "@/components/Spinner";
-import { Avatar, PageHeader, RailCard, Stat, WithRail } from "@/components/ui";
+import { Avatar } from "@/components/ui";
 import { WorkoutPost } from "@/components/WorkoutSummary";
 import { confirmDialog, errorDialog } from "@/lib/dialog";
 import { profilePath, useFollowCounts, useFollowRequests } from "@/lib/follows";
@@ -31,9 +34,13 @@ const METRICS: { id: Metric; label: string }[] = [
   { id: "reps", label: "Reps" },
 ];
 
+/** A full-width link row on a hairline, like Hero's "Pick your class" row. */
+const LINK_ROW = "flex min-h-12 items-center gap-3 border-t border-rpg-line-soft px-5 text-[13px]";
+
 /**
  * A profile: yours (/profile) or someone else's (/u/{uid}), like Hevy. Private accounts only
  * show their workouts to the owner and approved followers; everyone else sees a lock.
+ * Laid out like the RPG tabs (GAME_DESIGN.md 7.1, 13.38): one column of sections on hairlines.
  */
 export function ProfileView({ profile, injuryLine }: { profile: UserProfile; injuryLine?: string | null }) {
   const viewer = useProfile();
@@ -43,38 +50,39 @@ export function ProfileView({ profile, injuryLine }: { profile: UserProfile; inj
   const canSee = isMe || !profile.isPrivate || status === "following";
 
   return (
-    <div>
-      {isMe ? (
-        <PageHeader title={<CopyUsername username={profile.username} />}>
-          <Link href="/settings" className="rounded-lg bg-surface px-4 py-2 text-sm font-medium hover:bg-surface-2">
-            Edit Profile
-          </Link>
-        </PageHeader>
-      ) : (
-        <header className="-ml-2 flex items-center gap-1 pb-4 pt-2">
-          <button onClick={() => router.back()} aria-label="Back" className="p-1 text-accent">
-            <ChevronLeft size={28} />
-          </button>
-          <h1 className="truncate text-3xl font-bold">
-            <CopyUsername username={profile.username} />
-          </h1>
-        </header>
-      )}
+    <RpgScreen>
+      <TabHeader
+        kicker={
+          isMe ? (
+            profile.displayName
+          ) : (
+            <button
+              onClick={() => router.back()}
+              className="-my-3 inline-flex min-h-11 items-center gap-0.5 text-rpg-accent"
+            >
+              <ChevronLeft size={14} aria-hidden />
+              Back
+            </button>
+          )
+        }
+        title={<CopyUsername username={profile.username} />}
+      />
 
       {status == null ? (
         <Spinner />
       ) : canSee ? (
         <VisibleProfile profile={profile} isMe={isMe} status={status} injuryLine={injuryLine} />
       ) : (
-        <WithRail railOnMobile rail={<ProfileCard profile={profile} isMe={false} status={status} workouts={null} />}>
-          <div className="space-y-2 py-16 text-center lg:rounded-xl lg:bg-surface">
-            <Lock className="mx-auto text-muted" size={32} />
-            <h2 className="text-headline">This account is private</h2>
-            <p className="text-muted">Follow {profile.username} to see their workouts.</p>
-          </div>
-        </WithRail>
+        <>
+          <ProfileCard profile={profile} isMe={false} status={status} workouts={null} />
+          <section className="flex flex-col items-center gap-2 px-5 py-16 text-center">
+            <Lock className="text-rpg-muted" size={32} />
+            <h2 className="font-rpg-head text-xl font-semibold uppercase">This account is private</h2>
+            <p className="text-sm text-rpg-muted">Follow {profile.username} to see their workouts.</p>
+          </section>
+        </>
       )}
-    </div>
+    </RpgScreen>
   );
 }
 
@@ -94,13 +102,16 @@ function CopyUsername({ username }: { username: string }) {
 
   return (
     <>
-      <button onClick={copy} title="Copy username" aria-label={`Copy username ${username}`}>
+      <button onClick={copy} title="Copy username" aria-label={`Copy username ${username}`} className="-my-[5px] py-[5px] uppercase">
         {username}
       </button>
-      <span role="status" className="ml-3 inline-flex items-center gap-1 align-middle text-sm font-medium text-accent">
+      <span
+        role="status"
+        className="ml-3 inline-flex items-center gap-1 align-middle font-rpg-body text-xs font-medium normal-case text-rpg-accent"
+      >
         {copied && (
           <>
-            <Check size={16} /> Copied
+            <Check size={14} /> Copied
           </>
         )}
       </span>
@@ -108,7 +119,17 @@ function CopyUsername({ username }: { username: string }) {
   );
 }
 
-/** Avatar, name, counts and the Follow button (or, on your own profile, pending requests). */
+/** One of the three counts under the avatar: a big number over a small label. */
+function Count({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <span className="flex flex-col">
+      <span className="font-rpg-head text-2xl font-semibold leading-none">{value}</span>
+      <span className="mt-1 text-[11px] text-rpg-muted">{label}</span>
+    </span>
+  );
+}
+
+/** Avatar, counts, bio and the Follow button (or, on your own profile, Edit profile and pending requests). */
 function ProfileCard({
   profile,
   isMe,
@@ -128,42 +149,44 @@ function ProfileCard({
   const base = profilePath(profile.uid);
 
   return (
-    <RailCard>
-      <div className="flex items-center gap-4">
-        <Avatar photoURL={profile.photoURL} name={profile.username} size={76} />
-        <div className="min-w-0 flex-1">
-          <div className="mb-2 truncate font-semibold">{profile.displayName}</div>
-          <div className="grid grid-cols-3 gap-2">
-            <Stat label="Workouts" value={workouts ?? "-"} />
-            <Link href={`${base}/followers`}>
-              <Stat label="Followers" value={counts.followers ?? "-"} />
-            </Link>
-            <Link href={`${base}/following`}>
-              <Stat label="Following" value={counts.following ?? "-"} />
-            </Link>
-          </div>
+    <section className={SECTION}>
+      <div className="flex items-center gap-5 px-5 py-4">
+        <Avatar photoURL={profile.photoURL} name={profile.username} size={64} />
+        <div className="grid min-w-0 flex-1 grid-cols-3 gap-2">
+          <Count label="Workouts" value={workouts ?? "-"} />
+          <Link href={`${base}/followers`} className="min-h-11">
+            <Count label="Followers" value={counts.followers ?? "-"} />
+          </Link>
+          <Link href={`${base}/following`} className="min-h-11">
+            <Count label="Following" value={counts.following ?? "-"} />
+          </Link>
         </div>
       </div>
+      {!isMe && profile.displayName && (
+        <p className="-mt-1 px-5 pb-3 text-sm font-semibold">{profile.displayName}</p>
+      )}
       {profile.bio && <Bio text={profile.bio} />}
-      {injuryLine && <p className="mt-4 text-sm font-medium text-[#d9a441]">{injuryLine}</p>}
+      {injuryLine && <p className="px-5 pb-4 text-[13px] font-medium text-rpg-warn">{injuryLine}</p>}
       {!isMe && (
-        <div className="mt-4">
+        <div className="px-5 pb-4">
           <FollowButton target={profile} block />
         </div>
       )}
-      {isMe && requests && requests.length > 0 && (
-        <Link
-          href="/profile/requests"
-          className="mt-4 flex items-center gap-3 rounded-xl bg-surface px-4 py-3 lg:bg-surface-2"
-        >
-          <UserPlus size={22} className="text-accent" />
-          <span className="flex-1">Follow requests</span>
-          <span className=" bg-accent px-2 py-0.5 text-caption font-semibold text-on-accent">
-            {requests.length}
-          </span>
+      {isMe && (
+        <Link href="/settings" className={`${LINK_ROW} text-rpg-accent`}>
+          <span className="flex-1">Edit profile</span>
+          <ChevronRight size={16} aria-hidden />
         </Link>
       )}
-    </RailCard>
+      {isMe && requests && requests.length > 0 && (
+        <Link href="/profile/requests" className={LINK_ROW}>
+          <UserPlus size={18} className="text-rpg-accent" aria-hidden />
+          <span className="flex-1">Follow requests</span>
+          <span className="bg-rpg-accent px-2 py-0.5 text-[11px] font-semibold text-rpg-on-accent">{requests.length}</span>
+          <ChevronRight size={16} className="text-rpg-muted" aria-hidden />
+        </Link>
+      )}
+    </section>
   );
 }
 
@@ -172,11 +195,11 @@ const URL_PATTERN = /(https?:\/\/[^\s]+)/;
 /** The profile's "About me", keeping its line breaks, with links clickable like Hevy. */
 function Bio({ text }: { text: string }) {
   return (
-    <p className="mt-4 whitespace-pre-line break-words">
+    <p className="whitespace-pre-line break-words px-5 pb-4 text-sm leading-relaxed text-rpg-text-2">
       {/* split() with a capturing group puts the links at the odd indexes. */}
       {text.split(URL_PATTERN).map((part, i) =>
         i % 2 ? (
-          <a key={i} href={part} target="_blank" rel="noopener noreferrer nofollow" className="text-accent hover:underline">
+          <a key={i} href={part} target="_blank" rel="noopener noreferrer nofollow" className="text-rpg-accent hover:underline">
             {part}
           </a>
         ) : (
@@ -237,73 +260,53 @@ function VisibleProfile({
   }
 
   return (
-    // Phones: one column in this order. Desktop: workouts on the left, the rest in the right rail.
-    <WithRail
-      railOnMobile
-      rail={
-        <>
-          <ProfileCard profile={profile} isMe={isMe} status={status} workouts={workoutCount} injuryLine={injuryLine} />
+    <>
+      <ProfileCard profile={profile} isMe={isMe} status={status} workouts={workoutCount} injuryLine={injuryLine} />
 
-          <RailCard className="max-lg:pt-4">
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-lg" aria-live="polite">
-                <span className="font-semibold">{metricLabel(metric, viewer.unit, totals[shownWeek].value)}</span>{" "}
-                <span className="text-muted">{weeksAgoLabel(shownWeek, totals.length)}</span>
-              </h2>
-              <span className="text-sm text-accent">Last 3 months</span>
-            </div>
-            <div className="mt-6">
-              <ActivityChart
-                totals={totals}
-                metric={metric}
-                unit={viewer.unit}
-                active={activeWeek}
-                setActive={setActiveWeek}
-              />
-            </div>
+      <section className={SECTION}>
+        <div className="flex items-baseline justify-between gap-2 px-5 pb-1 pt-5">
+          <h2 className="font-rpg-head text-xl font-semibold uppercase" aria-live="polite">
+            {metricLabel(metric, viewer.unit, totals[shownWeek].value)}{" "}
+            <span className="text-rpg-muted">{weeksAgoLabel(shownWeek, totals.length)}</span>
+          </h2>
+          <span className="shrink-0 text-xs text-rpg-muted">Last 3 months</span>
+        </div>
+        <div className="px-5 pt-4">
+          <ActivityChart totals={totals} metric={metric} unit={viewer.unit} active={activeWeek} setActive={setActiveWeek} />
+        </div>
+        <div role="group" aria-label="Chart" className="flex px-3 pb-2 pt-1">
+          {METRICS.map((m) => (
+            <button key={m.id} onClick={() => setMetric(m.id)} aria-pressed={metric === m.id} className={tab(metric === m.id)}>
+              {m.label}
+            </button>
+          ))}
+        </div>
+      </section>
 
-            <div className="mt-4 flex gap-3">
-              {METRICS.map((m) => (
-                <button
-                  key={m.id}
-                  onClick={() => setMetric(m.id)}
-                  aria-pressed={metric === m.id}
-                  className={` px-4 py-1.5 ${metric === m.id ? "bg-accent text-on-accent" : "bg-surface lg:bg-surface-2"}`}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-          </RailCard>
+      <MiniCalendar profile={profile} isMe={isMe} />
 
-          <MiniCalendar profile={profile} isMe={isMe} />
+      {/* Exercise history is personal, so only your own profile links it. */}
+      {isMe && (
+        <section className={SECTION}>
+          <h2 className={SECTION_HEAD}>Dashboard</h2>
+          <Link href="/exercises" className="flex min-h-14 items-center gap-3 px-5 text-sm">
+            <Dumbbell size={20} className="text-rpg-muted" aria-hidden />
+            <span className="flex-1">Exercises</span>
+            <ChevronRight size={16} className="text-rpg-muted" aria-hidden />
+          </Link>
+        </section>
+      )}
 
-          {/* Exercise history is personal, so only your own profile links it. */}
-          {isMe && (
-            <RailCard className="max-lg:pt-4">
-              <h2 className="mb-3 text-muted">Dashboard</h2>
-              <Link href="/exercises" className="flex items-center gap-3 rounded-xl bg-surface px-4 py-4 lg:bg-surface-2">
-                <Dumbbell size={24} />
-                Exercises
-              </Link>
-            </RailCard>
-          )}
-        </>
-      }
-    >
-      <h2 className="mt-8 text-muted lg:mt-0">Workouts</h2>
-      {!recent && <Spinner />}
-      {recent?.length === 0 && <p className="py-8 text-center text-muted">No workouts yet.</p>}
-      <div className="-mt-2 lg:mt-3">
-        {recent?.map((w) => (
-          <WorkoutPost
-            key={w.id}
-            workout={w}
-            profile={profile}
-            onDelete={isMe ? () => onDelete(w.id) : undefined}
-          />
-        ))}
-      </div>
-    </WithRail>
+      <section>
+        <h2 className={SECTION_HEAD}>Workouts</h2>
+        {!recent && <Spinner />}
+        {recent?.length === 0 && <p className="px-5 py-8 text-center text-sm text-rpg-muted">No workouts yet.</p>}
+        <div className="px-4">
+          {recent?.map((w) => (
+            <WorkoutPost key={w.id} workout={w} profile={profile} onDelete={isMe ? () => onDelete(w.id) : undefined} />
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
