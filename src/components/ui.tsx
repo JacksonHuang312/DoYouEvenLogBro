@@ -140,7 +140,7 @@ export function OverflowMenu({ label, children }: { label: string; children: (cl
   const close = () => setOpen(false);
   return (
     <div className="relative">
-      <button aria-label={label} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="p-2">
+      <button aria-label={label} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex h-11 w-11 items-center justify-center">
         <MoreHorizontal size={22} />
       </button>
       {open && (

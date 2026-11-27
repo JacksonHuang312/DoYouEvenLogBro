@@ -254,17 +254,17 @@ function CommentForm({
   return (
     <form onSubmit={onPost}>
       {replyTo && (
-        <div className="mb-2 flex items-center justify-between rounded-lg bg-surface-2 px-3 py-1.5 text-sm text-muted">
+        <div className="mb-2 flex items-center justify-between border border-rpg-line-strong px-3 text-xs text-rpg-muted">
           <span>
             Replying to <span className="text-accent">@{replyTo.username}</span>
           </span>
-          <button type="button" aria-label="Cancel reply" onClick={onCancelReply} className="p-1">
+          <button type="button" aria-label="Cancel reply" onClick={onCancelReply} className="flex h-10 w-10 items-center justify-center">
             <X size={16} />
           </button>
         </div>
       )}
       <div className="flex items-center gap-3">
-        <Avatar photoURL={profile.photoURL} name={profile.username} size={36} />
+        <Avatar photoURL={profile.photoURL} name={profile.username} size={32} />
         <textarea
           ref={inputRef}
           value={text}
@@ -281,9 +281,9 @@ function CommentForm({
           aria-label="Write a comment"
           maxLength={MAX_COMMENT_LENGTH}
           rows={1}
-          className="field-sizing-content max-h-32 min-h-10 flex-1 resize-none rounded-2xl bg-surface-2 px-4 py-2 outline-none placeholder:text-muted focus:ring-2 focus:ring-accent"
+          className="field-sizing-content max-h-32 min-h-11 flex-1 resize-none border border-rpg-line-strong bg-rpg-bg px-3 py-2.5 text-sm text-rpg-text outline-none placeholder:text-rpg-muted focus:border-rpg-accent"
         />
-        <button disabled={!text.trim() || posting} className="px-1 font-medium text-accent disabled:text-muted">
+        <button disabled={!text.trim() || posting} className="min-h-11 px-1 text-[13px] font-medium text-rpg-accent disabled:text-rpg-muted">
           Post
         </button>
       </div>

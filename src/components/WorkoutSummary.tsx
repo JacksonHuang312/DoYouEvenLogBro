@@ -15,7 +15,7 @@ import { getWorkoutPhoto } from "@/lib/workouts";
 import { useAuth } from "./AuthProvider";
 import { CommentThread } from "./Comments";
 import { SocialBar } from "./SocialBar";
-import { Avatar, ExerciseThumb, OverflowMenu, Stat } from "./ui";
+import { Avatar, ExerciseThumb, OverflowMenu } from "./ui";
 
 /** "100 kg × 5", plus " @8" or " · 2 RIR" when the set has an effort and a scale is given. */
 export function formatSet(unit: Unit, set: LoggedSet, scale?: EffortScale) {
@@ -28,17 +28,27 @@ export function formatVolume(unit: Unit, kg: number) {
   return `${Math.round(kgTo(unit, kg)).toLocaleString()} ${unit === "lb" ? "lbs" : "kg"}`;
 }
 
+/** One of a workout's numbers: a small label over the value, as on the RPG screens. */
+function PostStat({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div>
+      <div className="text-[11px] text-rpg-muted">{label}</div>
+      <div className="text-sm font-semibold">{value}</div>
+    </div>
+  );
+}
+
 export function WorkoutStats({ workout, unit }: { workout: Workout; unit: Unit }) {
   return (
-    <div className="flex gap-12">
-      <Stat label="Time" value={formatShortDuration(workout.endedAt - workout.startedAt)} />
-      <Stat label="Volume" value={formatVolume(unit, workout.volumeKg)} />
+    <div className="flex gap-10">
+      <PostStat label="Time" value={formatShortDuration(workout.endedAt - workout.startedAt)} />
+      <PostStat label="Volume" value={formatVolume(unit, workout.volumeKg)} />
       {workout.recordCount ? (
-        <Stat
+        <PostStat
           label="Records"
           value={
             <span className="flex items-center gap-1.5">
-              <Trophy size={18} className="text-amber-400" />
+              <Trophy size={15} className="text-rpg-legendary" />
               {workout.recordCount}
             </span>
           }
@@ -70,7 +80,7 @@ export function WorkoutPhoto({ ownerUid, workout }: { ownerUid: string; workout:
   const photo = loaded?.id === workout.id ? loaded.photo : undefined;
   if (photo === null) return null;
   return (
-    <div className="overflow-hidden rounded-xl bg-surface-2">
+    <div className="overflow-hidden bg-rpg-surface-2">
       {photo ? (
         <img src={photo} alt={`Photo from ${workout.name}`} className="max-h-[32rem] w-full object-cover" />
       ) : (
@@ -104,14 +114,14 @@ export function WorkoutPost({
   const unit = useAuth().profile?.unit ?? profile.unit;
 
   return (
-    // Phones: full-bleed posts split by thick gray bars. Desktop: separate cards, like Hevy's web feed.
-    <article className="-mx-4 border-surface px-4 py-5 not-last:border-b-8 lg:mx-0 lg:mb-4 lg:rounded-xl lg:border-0! lg:bg-surface lg:px-6">
+    // Full-width posts split by hairlines, like the RPG screens' sections (GAME_DESIGN.md 13.39).
+    <article className="border-b border-rpg-line px-5 pb-2 pt-4 text-sm">
       <div className="mb-3 flex items-center gap-3">
-        <Link href={profilePath(profile.uid)} className="flex min-w-0 flex-1 items-center gap-3">
+        <Link href={profilePath(profile.uid)} className="flex min-h-11 min-w-0 flex-1 items-center gap-3">
           <Avatar photoURL={profile.photoURL} name={profile.username} />
           <div className="min-w-0 flex-1">
-            <div className="truncate">{profile.username}</div>
-            <div className="text-sm text-muted">{formatRelativeDay(workout.startedAt)}</div>
+            <div className="truncate font-semibold">{profile.username}</div>
+            <div className="text-[11px] text-rpg-muted">{formatRelativeDay(workout.startedAt)}</div>
           </div>
         </Link>
         {onDelete && (
@@ -126,7 +136,7 @@ export function WorkoutPost({
                     close();
                     onDelete();
                   }}
-                  className="w-full px-4 py-3 text-left text-red-400"
+                  className="w-full px-4 py-3 text-left text-rpg-bad"
                 >
                   Delete workout
                 </button>
@@ -137,13 +147,13 @@ export function WorkoutPost({
       </div>
 
       <Link href={workoutPath(profile.uid, workout.id)} data-press="none" className="block">
-        <h2 className="mb-3 text-xl font-semibold">{workout.name}</h2>
+        <h2 className="mb-3 font-rpg-head text-xl font-semibold uppercase leading-tight">{workout.name}</h2>
         {workout.description && (
           <div className="mb-3 line-clamp-3">
             <WorkoutDescription workout={workout} />
           </div>
         )}
-        <div className="border-b border-line pb-3">
+        <div className="border-b border-rpg-line-soft pb-3">
           <WorkoutStats workout={workout} unit={unit} />
         </div>
         {workout.hasPhoto && (
@@ -151,7 +161,7 @@ export function WorkoutPost({
             <WorkoutPhoto ownerUid={profile.uid} workout={workout} />
           </div>
         )}
-        <ul className="space-y-3 pt-4">
+        <ul className="space-y-3 pt-3">
           {workout.exercises.slice(0, PREVIEW_EXERCISES).map((ex, i) => (
             <li key={i} className="flex items-center gap-4">
               <ExerciseThumb exerciseId={ex.exerciseId} />
@@ -162,12 +172,12 @@ export function WorkoutPost({
           ))}
         </ul>
         {hidden > 0 && (
-          <div className="pt-4 text-center text-muted">
+          <div className="pt-3 text-center text-xs text-rpg-muted">
             See {hidden} more {hidden === 1 ? "exercise" : "exercises"}
           </div>
         )}
       </Link>
-      <div className="mt-3 border-t border-line pt-1">
+      <div className="mt-3 border-t border-rpg-line-soft">
         <SocialBar
           workout={workout}
           author={profile}

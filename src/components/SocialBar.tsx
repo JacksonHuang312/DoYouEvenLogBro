@@ -43,14 +43,14 @@ export function ShareButton({ workout, author }: { workout: Workout; author: Use
   }
 
   return (
-    <button onClick={onShare} aria-label="Share workout" className="flex items-center gap-1.5 p-2">
+    <button onClick={onShare} aria-label="Share workout" className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2">
       {copied ? (
         <>
-          <Check size={22} className="text-accent" />
-          <span className="text-sm text-accent">Link copied</span>
+          <Check size={20} className="text-rpg-accent" />
+          <span className="text-xs text-rpg-accent">Link copied</span>
         </>
       ) : (
-        <Share size={22} />
+        <Share size={20} />
       )}
     </button>
   );
@@ -80,19 +80,19 @@ export function SocialBar({
   }
 
   return (
-    <div className="-ml-2 flex items-center gap-4">
+    <div className="-ml-2 flex items-center gap-2">
       <button
         onClick={onLike}
         aria-label={likes.liked ? "Unlike" : "Like"}
         aria-pressed={likes.liked}
-        className={`flex items-center gap-1.5 p-2 ${likes.liked ? "text-accent" : ""}`}
+        className={`flex min-h-11 min-w-11 items-center gap-1.5 px-2 ${likes.liked ? "text-rpg-accent" : ""}`}
       >
-        <ThumbsUp size={22} fill={likes.liked ? "currentColor" : "none"} />
-        {likes.count != null && <span className="text-sm">{likes.count}</span>}
+        <ThumbsUp size={20} fill={likes.liked ? "currentColor" : "none"} />
+        {likes.count != null && <span className="text-xs">{likes.count}</span>}
       </button>
-      <button onClick={onCommentClick} aria-label="Comment" className="flex items-center gap-1.5 p-2">
-        <MessageCircle size={22} />
-        {commentCount != null && <span className="text-sm">{commentCount}</span>}
+      <button onClick={onCommentClick} aria-label="Comment" className="flex min-h-11 min-w-11 items-center gap-1.5 px-2">
+        <MessageCircle size={20} />
+        {commentCount != null && <span className="text-xs">{commentCount}</span>}
       </button>
       <ShareButton workout={workout} author={author} />
     </div>

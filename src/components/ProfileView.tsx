@@ -301,11 +301,9 @@ function VisibleProfile({
         <h2 className={SECTION_HEAD}>Workouts</h2>
         {!recent && <Spinner />}
         {recent?.length === 0 && <p className="px-5 py-8 text-center text-sm text-rpg-muted">No workouts yet.</p>}
-        <div className="px-4">
-          {recent?.map((w) => (
-            <WorkoutPost key={w.id} workout={w} profile={profile} onDelete={isMe ? () => onDelete(w.id) : undefined} />
-          ))}
-        </div>
+        {recent?.map((w) => (
+          <WorkoutPost key={w.id} workout={w} profile={profile} onDelete={isMe ? () => onDelete(w.id) : undefined} />
+        ))}
       </section>
     </>
   );
