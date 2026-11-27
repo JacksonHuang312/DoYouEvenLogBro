@@ -1,10 +1,71 @@
 "use client";
 
+import { Check, ChevronDown } from "lucide-react";
 import { memo, useCallback, useDeferredValue, useMemo, useState } from "react";
 import { EQUIPMENT, MUSCLES, searchExercises, useExercises } from "@/lib/exercises";
 import type { Exercise } from "@/lib/types";
 import { CustomExerciseForm } from "./CustomExerciseForm";
+import { Sheet } from "./rpg/Sheet";
+import { FIELD } from "./settingsUi";
 import { ExerciseThumb } from "./ui";
+
+/** One filter: a button showing the choice, opening the app's own list (like Auto-salvage), not the phone's picker. */
+function FilterPicker({
+  label,
+  allLabel,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  allLabel: string;
+  options: readonly string[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const choices = [{ value: "", text: allLabel }, ...options.map((o) => ({ value: o, text: o }))];
+  const current = value || allLabel;
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-label={`${label}: ${current}`}
+        className="flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 border border-rpg-line-strong px-3 text-[13px] capitalize text-rpg-text"
+      >
+        <span className="truncate">{current}</span>
+        <ChevronDown size={14} aria-hidden className="shrink-0 text-rpg-muted" />
+      </button>
+      {open && (
+        <Sheet title={label} onClose={() => setOpen(false)}>
+          <ul role="radiogroup" aria-label={label}>
+            {choices.map((c) => {
+              const picked = c.value === value;
+              return (
+                <li key={c.value} className="border-b border-rpg-line-soft">
+                  <button
+                    role="radio"
+                    aria-checked={picked}
+                    onClick={() => {
+                      onChange(c.value);
+                      setOpen(false);
+                    }}
+                    className={`flex min-h-12 w-full items-center justify-between gap-3 px-5 text-left text-sm capitalize ${picked ? "text-rpg-text" : "text-rpg-text-2"}`}
+                  >
+                    {c.text}
+                    {picked && <Check size={16} aria-hidden className="text-rpg-accent" />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </Sheet>
+      )}
+    </>
+  );
+}
 
 /** Search box plus muscle/equipment filters, shared by the picker and the Exercises tab. */
 export function useExerciseSearch() {
@@ -20,38 +81,19 @@ export function useExerciseSearch() {
     [all, deferredQuery, muscle, equipment],
   );
 
-  const select = "flex-1 rounded-md bg-surface-2 px-2 py-2 text-sm capitalize";
   const filters = (
-    <div className="space-y-2">
+    <div className="flex flex-col gap-2">
       <input
         type="search"
         placeholder="Search exercises"
+        aria-label="Search exercises"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full rounded-md bg-surface-2 px-3 py-2 outline-none focus:ring-2 focus:ring-accent"
+        className={FIELD}
       />
       <div className="flex gap-2">
-        <select aria-label="Muscle" value={muscle} onChange={(e) => setMuscle(e.target.value)} className={select}>
-          <option value="">All muscles</option>
-          {MUSCLES.map((m) => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Equipment"
-          value={equipment}
-          onChange={(e) => setEquipment(e.target.value)}
-          className={select}
-        >
-          <option value="">All equipment</option>
-          {EQUIPMENT.map((m) => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
+        <FilterPicker label="Muscle" allLabel="All muscles" options={MUSCLES} value={muscle} onChange={setMuscle} />
+        <FilterPicker label="Equipment" allLabel="All equipment" options={EQUIPMENT} value={equipment} onChange={setEquipment} />
       </div>
     </div>
   );
@@ -67,7 +109,7 @@ export const LIST_ROW = "[content-visibility:auto] [contain-intrinsic-size:auto_
 
 export function ExerciseMeta({ exercise }: { exercise: Exercise }) {
   return (
-    <span className="block text-xs capitalize text-muted">
+    <span className="block text-[11px] capitalize text-rpg-muted">
       {exercise.muscle} · {exercise.equipment}
       {exercise.custom && " · custom"}
     </span>

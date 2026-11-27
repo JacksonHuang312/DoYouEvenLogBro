@@ -1,12 +1,16 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useProfile } from "@/components/AuthProvider";
 import { ExerciseMeta } from "@/components/ExercisePicker";
+import { RpgScreen } from "@/components/rpg/RpgScreen";
+import { TabHeader } from "@/components/rpg/TabHeader";
+import { SECTION, SECTION_HEAD } from "@/components/settingsUi";
 import { Spinner } from "@/components/Spinner";
-import { BackHeader, ExerciseThumb } from "@/components/ui";
+import { ExerciseThumb } from "@/components/ui";
 import { formatSet, SetList } from "@/components/WorkoutSummary";
 import { PhotoPicker } from "@/components/PhotoPicker";
 import { deleteCustomExercise, setCustomExerciseImage } from "@/lib/customExercises";
@@ -57,51 +61,68 @@ export function ExerciseDetail() {
     router.replace("/exercises");
   }
 
+  const name = exercise?.name ?? sessions[0]?.workout.exercises.find((e) => e.exerciseId === id)?.name ?? "Exercise";
+
   return (
-    <div className="space-y-4">
-      <BackHeader title="Exercise" href="/exercises" />
-      {exercise?.custom ? (
-        <PhotoPicker
-          value={exercise.imageData ?? null}
-          onChange={(imageData) =>
-            setCustomExerciseImage(profile.uid, id, imageData).catch((e) =>
-              errorDialog("Couldn't update photo", e),
-            )
-          }
-        />
-      ) : (
-        <ExerciseThumb exerciseId={id} size={88} />
-      )}
-      <div>
-        <h1 className="text-2xl font-bold">{exercise?.name ?? sessions[0]?.workout.exercises.find((e) => e.exerciseId === id)?.name ?? "Exercise"}</h1>
-        {exercise && <ExerciseMeta exercise={exercise} />}
-      </div>
+    <RpgScreen>
+      <TabHeader
+        kicker={
+          <Link href="/exercises" className="-my-3 inline-flex min-h-11 items-center gap-0.5 text-rpg-accent">
+            <ChevronLeft size={14} aria-hidden />
+            Exercises
+          </Link>
+        }
+        title="Exercise"
+      />
 
-      {heaviest && (
-        <div className="rounded-xl bg-surface p-4">
-          <div className="text-xs text-muted">Heaviest set</div>
-          <div className="text-lg font-semibold">{formatSet(profile.unit, heaviest)}</div>
+      <section className={`${SECTION} flex flex-col gap-3 px-5 py-4`}>
+        {exercise?.custom ? (
+          <PhotoPicker
+            value={exercise.imageData ?? null}
+            onChange={(imageData) =>
+              setCustomExerciseImage(profile.uid, id, imageData).catch((e) => errorDialog("Couldn't update photo", e))
+            }
+          />
+        ) : (
+          <ExerciseThumb exerciseId={id} size={88} />
+        )}
+        <div>
+          {/* Exercise names keep their own case (13.35). */}
+          <h2 className="text-lg font-semibold normal-case leading-snug">{name}</h2>
+          {exercise && <ExerciseMeta exercise={exercise} />}
         </div>
-      )}
-
-      <h2 className="font-semibold">History</h2>
-      {error && <p className="text-sm text-red-400">{error}</p>}
-      {!history && !error && <Spinner />}
-      {history?.length === 0 && <p className="text-sm text-muted">Not logged yet.</p>}
-      {sessions.map(({ workout, sets }) => (
-        <Link key={workout.id} href={workoutPath(profile.uid, workout.id)} className="block rounded-xl bg-surface p-4">
-          <div className="mb-2 text-sm text-muted">
-            {workout.name} · {formatDate(workout.startedAt)}
+        {heaviest && (
+          <div className="border-t border-rpg-line-soft pt-3">
+            <div className="text-[11px] text-rpg-muted">Heaviest set</div>
+            <div className="font-rpg-head text-2xl font-semibold">{formatSet(profile.unit, heaviest)}</div>
           </div>
-          <SetList sets={sets} unit={profile.unit} />
-        </Link>
-      ))}
+        )}
+      </section>
+
+      <section className={SECTION}>
+        <h2 className={SECTION_HEAD}>History</h2>
+        {error && <p className="px-5 pb-4 text-[13px] text-rpg-bad">{error}</p>}
+        {!history && !error && <Spinner />}
+        {history?.length === 0 && <p className="px-5 pb-4 text-sm text-rpg-muted">Not logged yet.</p>}
+        <div className="divide-y divide-rpg-line-soft">
+          {sessions.map(({ workout, sets }) => (
+            <Link key={workout.id} href={workoutPath(profile.uid, workout.id)} className="block px-5 py-3 text-sm">
+              <div className="mb-2 text-xs text-rpg-muted">
+                {workout.name} · {formatDate(workout.startedAt)}
+              </div>
+              <SetList sets={sets} unit={profile.unit} />
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {exercise?.custom && (
-        <button onClick={onDelete} className="w-full rounded-xl py-3 text-sm text-red-400">
-          Delete custom exercise
-        </button>
+        <div className="px-5 py-6">
+          <button onClick={onDelete} className="min-h-11 w-full border border-rpg-line-strong text-[13px] text-rpg-bad">
+            Delete custom exercise
+          </button>
+        </div>
       )}
-    </div>
+    </RpgScreen>
   );
 }

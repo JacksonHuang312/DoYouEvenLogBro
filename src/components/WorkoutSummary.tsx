@@ -205,11 +205,11 @@ export function SetList({ sets, unit }: { sets: LoggedSet[]; unit: Unit }) {
   return (
     <ol className="space-y-1">
       {sets.map((s, i) => (
-        <li key={i} className="flex items-center gap-4 rounded-md px-2 py-1 odd:bg-surface-2/50">
-          <span className="w-5 text-center text-muted">{labels[i]}</span>
+        <li key={i} className="flex items-center gap-4 px-2 py-1 text-sm odd:bg-rpg-surface">
+          <span className="w-5 text-center text-rpg-muted">{labels[i]}</span>
           <span className="flex-1 tabular-nums">{formatSet(unit, s, scale)}</span>
           {s.record && (
-            <span className="flex items-center gap-1  bg-amber-400/15 px-2 py-0.5 text-footnote font-medium text-amber-400">
+            <span className="flex items-center gap-1 border border-rpg-legendary/50 px-2 py-0.5 text-[11px] font-medium text-rpg-legendary">
               <Trophy size={12} />
               {RECORD_LABEL[s.record]}
             </span>

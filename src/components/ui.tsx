@@ -17,7 +17,7 @@ function libraryImageUrl(exerciseId: string) {
 export function DefaultExerciseImage({ size }: { size: number }) {
   return (
     <span
-      className="flex shrink-0 items-center justify-center rounded-full bg-surface-2 text-muted"
+      className="flex shrink-0 items-center justify-center bg-rpg-surface-2 text-rpg-muted"
       style={{ width: size, height: size }}
     >
       <Dumbbell size={size * 0.5} />
@@ -26,7 +26,7 @@ export function DefaultExerciseImage({ size }: { size: number }) {
 }
 
 /**
- * Circular exercise image: the library illustration, a custom exercise's own photo,
+ * Square exercise image on a tile (GAME_DESIGN.md 13.40): the library illustration, a custom exercise's own photo,
  * or the default dumbbell image. `src` overrides the lookup (e.g. a photo being previewed).
  */
 export function ExerciseThumb({ exerciseId, src, size = 44 }: { exerciseId?: string; src?: string | null; size?: number }) {
@@ -43,7 +43,7 @@ export function ExerciseThumb({ exerciseId, src, size = 44 }: { exerciseId?: str
   if (!url || url === failedUrl) return <DefaultExerciseImage size={size} />;
 
   return (
-    <span className="shrink-0 overflow-hidden rounded-full bg-white" style={{ width: size, height: size }}>
+    <span className="shrink-0 overflow-hidden bg-rpg-surface-2" style={{ width: size, height: size }}>
       <img
         src={url}
         alt=""
