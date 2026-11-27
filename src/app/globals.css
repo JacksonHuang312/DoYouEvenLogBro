@@ -20,6 +20,15 @@
   /* The main text colour: what the old screens wrote as text-white. */
   --color-fg: var(--color-rpg-text);
 
+  /*
+   * Text sizes on the older screens, brought down to the RPG screens' (13 to 15px): a monospace font
+   * at the old 16 to 17px read wide and clunky (Jackson, 2026-11-27). Headings keep their sizes.
+   */
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.35rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+
   /* Flat, like the RPG screens (7.1): cards and buttons have square corners. Round things (avatars) use rounded-full. */
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -42,18 +51,18 @@
   --text-title-3: 1.25rem;
   --text-title-3--line-height: 1.5625rem;
   --text-title-3--font-weight: 600;
-  --text-headline: 1.0625rem;
-  --text-headline--line-height: 1.375rem;
+  --text-headline: 0.9375rem;
+  --text-headline--line-height: 1.3rem;
   --text-headline--font-weight: 600;
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.375rem;
-  --text-callout: 1rem;
-  --text-callout--line-height: 1.3125rem;
-  --text-subhead: 0.9375rem;
-  --text-subhead--line-height: 1.25rem;
-  --text-footnote: 0.8125rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.35rem;
+  --text-callout: 0.875rem;
+  --text-callout--line-height: 1.3rem;
+  --text-subhead: 0.8125rem;
+  --text-subhead--line-height: 1.2rem;
+  --text-footnote: 0.75rem;
   --text-footnote--line-height: 1.125rem;
-  --text-caption: 0.75rem;
+  --text-caption: 0.6875rem;
   --text-caption--line-height: 1rem;
 }
 
@@ -140,6 +149,9 @@
 
 body {
   @apply bg-canvas text-fg;
+  /* Text with no size of its own is the RPG body size, not the browser's 16px. */
+  font-size: 0.875rem;
+  line-height: 1.45;
   /* No grey flash when tapping buttons on mobile. */
   -webkit-tap-highlight-color: transparent;
   /* App-like: taps and drags never highlight text. Things worth copying get a copy button instead. */
