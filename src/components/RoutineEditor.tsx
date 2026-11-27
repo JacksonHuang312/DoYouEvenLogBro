@@ -69,7 +69,7 @@ export function RoutineEditor({ uid, initial, isNew }: { uid: string; initial: R
           <section key={`${ex.exerciseId}-${i}`} className="rounded-xl bg-surface p-4">
             <div className="flex items-center gap-3">
               <ExerciseThumb exerciseId={ex.exerciseId} size={40} />
-              <h2 className="flex-1 text-lg font-semibold text-accent">{ex.name}</h2>
+              <h2 className="flex-1 text-xl font-semibold normal-case text-accent">{ex.name}</h2>
               <button
                 aria-label={`Remove ${ex.name}`}
                 onClick={() => setExercises((list) => list.filter((_, j) => j !== i))}

@@ -1,5 +1,5 @@
 /**
- * Frame for the RPG tab screens. Paints the fixed RPG background behind the (themed) page, lets
+ * Frame for the RPG tab screens. Paints the RPG background (dark or light mode) behind the page, lets
  * the content run edge to edge of the phone, and caps it at a readable width beside the desktop
  * sidebar. Screens inside use 20px side padding.
  */

@@ -103,7 +103,7 @@ export default function Home() {
             type="button"
             aria-selected={mode === id}
             onClick={() => switchMode(id)}
-            className={`rounded-lg py-2 text-subhead font-semibold ${mode === id ? "bg-surface-2 text-white" : "text-muted"}`}
+            className={`rounded-lg py-2 text-subhead font-semibold ${mode === id ? "bg-surface-2 text-fg" : "text-muted"}`}
           >
             {label}
           </button>

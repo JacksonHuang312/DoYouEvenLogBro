@@ -87,7 +87,7 @@ export function RepTarget({
         <div className="flex items-center justify-between gap-2">
           <span className="text-muted">
             Target{" "}
-            <span className="font-medium text-white">
+            <span className="font-medium text-fg">
               {range.repMin}–{range.repMax}
             </span>{" "}
             reps

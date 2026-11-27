@@ -259,7 +259,7 @@ PWA manifest, in-progress workout in localStorage, Firestore offline cache, weig
 5. **Combat** — classes, weekly bosses, tower, auto-battle, cooldowns.
 6. **Social** — friend leaderboards, party raids.
 7. **Later** — trading.
-8. **Restyle existing screens** — apply the section 7.1 look to every screen that predates the RPG (Friends feed, Profile, Settings, Calendar, Routine editor, Exercise library, Search, and the active workout). Done last, so each screen is touched once after the game adds its data to it.
+8. **Restyle existing screens** — apply the section 7.1 look to every screen that predates the RPG (Friends feed, Profile, Settings, Calendar, Routine editor, Exercise library, Search, and the active workout). Done last, so each screen is touched once after the game adds its data to it. (First pass built 2026-11-27, see 13.35.)
 
 ---
 
@@ -907,3 +907,13 @@ Asked for by Jackson after stage 4: something that says you've been invited, and
 Jackson had no second account at level 20 to send him a raid invitation, and the daily job doesn't run on a preview, so he had no way to see a notification arrive.
 - **Settings · Notifications:** once this device is on, a **Send a test notification** button sends "Test notification: it works" to your own registered devices at once (`POST /api/notify` `test`, `sendTestPush`), and says how many it reached, or that it couldn't be delivered. Tapping the notification opens Settings. It ignores the per-message switches (it is a test of delivery) and drops any dead device it finds.
 - `e2e/notify.e2e.ts` covers the button against the emulators, where nothing is really sent.
+
+### 13.35 One look everywhere, and dark and light mode (built 2026-11-27)
+Jackson noticed that shipping the revamp would leave every pre-RPG screen in the old look. Phase 8 (9.1), first pass, with his answers: **remove the colour themes, and offer dark and light mode instead.**
+- **Themes removed:** the 14 per-device colour themes (Wisteria bloom, Electric kiwi…) are gone. Settings · Theme is now **Settings · Appearance: Dark / Light**, saved per device (`src/lib/themes.ts`: `saveMode`, `storedMode`, an inline script that sets `<html data-mode>` before the first paint). Dark is the default. A saved old theme is ignored and cleared.
+- **One palette:** the old screens' colour names (`canvas`, `surface`, `surface-2`, `line`, `muted`, `accent`, `on-accent`, and the new `fg` for main text) now point at the RPG palette in `globals.css`, so the feed, profiles, Settings, the calendar, the exercise library, the routine editor and the workout logger all share the RPG colours. The old mint accent is now the RPG blue.
+- **Light mode** (a first draft for Jackson to adjust): `:root[data-mode="light"]` overrides the RPG palette with a warm off-white ground (`#f4f2ec`), near-black text, a deeper blue accent (`#2862d0`, white text on it), and good / warn / bad and rarity colours darkened to read on light. Item tiles and the gear and enemy art keep their own dark tiles.
+- **Type and shape:** every screen uses the RPG body font (IBM Plex Mono); every `h1` and `h2` uses Barlow Condensed in upper case (exercise names in the logger and routine editor stay in normal case); cards and buttons have square corners (the `rounded-*` sizes are 0), and pill buttons are flat. Avatars, dots and the calendar's day circles stay round.
+- **Browser chrome:** the theme colour (status bar on Android, the install manifest) is `#101113` in dark mode and `#f4f2ec` in light. On an installed iPhone app the status bar stays black in both, since iOS reads that only at install.
+- Nothing about what the screens do changed. Checked at 390px in both modes on Settings, the Hero tabs, the workout logger (empty, the exercise picker, an exercise with a set) and the profile: no overflow.
+- Not done yet (a later pass, screen by screen if Jackson wants more than the shared look): the exercise picker's two filters are still native selects (Apple's picker on iOS); the per-screen layouts themselves are unchanged (spacing, grouping), only their colours, type and shape; the desktop sidebar is restyled only through the shared colours.

@@ -38,7 +38,7 @@ export function RestPicker({
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-footnote font-medium ${
+        className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-footnote font-medium ${
           on ? "bg-accent/15 text-accent" : "bg-surface-2 text-muted"
         }`}
       >
@@ -57,7 +57,7 @@ export function RestPicker({
         onClick={(e) => {
           if (e.target === e.currentTarget) setOpen(false);
         }}
-        className="mb-0 mt-auto w-full max-w-none rounded-t-2xl bg-surface p-0 text-white backdrop:bg-black/70 lg:m-auto lg:max-w-sm lg:rounded-2xl"
+        className="mb-0 mt-auto w-full max-w-none rounded-t-2xl bg-surface p-0 text-fg backdrop:bg-black/70 lg:m-auto lg:max-w-sm lg:rounded-2xl"
       >
         {open && (
           <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">

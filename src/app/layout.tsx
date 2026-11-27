@@ -6,7 +6,7 @@ import { RpgDialogHost } from "@/components/rpg/RpgDialogHost";
 import { FirestoreReconnect } from "@/components/FirestoreReconnect";
 import { ThemeApplier } from "@/components/ThemeApplier";
 import { TouchActive } from "@/components/TouchActive";
-import { themeCss, themeScript } from "@/lib/themes";
+import { modeScript } from "@/lib/themes";
 import "./globals.css";
 
 // The RPG screens' type (GAME_DESIGN.md 7.1). Exposed as CSS variables; only the .font-rpg-* utilities use them.
@@ -35,18 +35,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#101113",
   // Lets the layout extend under the iPhone home bar; safe-area padding keeps controls clear of it.
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the inline script sets data-theme before React hydrates.
+    // suppressHydrationWarning: the inline script sets data-mode before React hydrates.
     <html lang="en" className={`h-full antialiased ${barlow.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
-        <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: modeScript() }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <AuthProvider>{children}</AuthProvider>

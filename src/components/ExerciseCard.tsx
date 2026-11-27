@@ -17,7 +17,7 @@ import { SetPicker } from "./SetPicker";
 import { ExerciseThumb } from "./ui";
 
 const SET_TYPE_STYLE: Record<SetType, string> = {
-  normal: "bg-surface-2 text-white",
+  normal: "bg-surface-2 text-fg",
   warmup: "bg-amber-500/20 text-amber-400",
   drop: "bg-purple-500/20 text-purple-400",
   failure: "bg-red-500/20 text-red-400",
@@ -91,7 +91,7 @@ export const ExerciseCard = memo(function ExerciseCard({
     <section className="rounded-xl bg-surface p-3">
       <div className="mb-2 flex items-center gap-1">
         <ExerciseThumb exerciseId={ex.exerciseId} size={40} />
-        <h2 className="ml-2 min-w-0 flex-1 truncate text-lg font-semibold text-accent">{ex.name}</h2>
+        <h2 className="ml-2 min-w-0 flex-1 truncate text-xl font-semibold normal-case text-accent">{ex.name}</h2>
         <button aria-label="Move up" disabled={isFirst} className={iconBtn} onClick={() => update((w) => Draft.moveExercise(w, ex.key, -1))}>
           <ArrowUp size={18} />
         </button>

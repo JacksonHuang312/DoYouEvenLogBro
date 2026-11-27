@@ -18,7 +18,7 @@ import {
   updateProfile,
   USERNAME_PATTERN,
 } from "@/lib/profile";
-import { saveTheme, storedTheme, THEMES } from "@/lib/themes";
+import { MODES, saveMode, storedMode } from "@/lib/themes";
 import type { UserProfile } from "@/lib/types";
 
 function UsernameSetting({ profile }: { profile: UserProfile }) {
@@ -237,33 +237,25 @@ function BioSetting({ profile, save }: { profile: UserProfile; save: (patch: { b
   );
 }
 
-/**
- * App color theme, saved on this device. Each option shows the colors it actually uses
- * (background, cards, secondary text, accent), so you can see it before picking it.
- */
-function ThemeSetting() {
-  const [current, setCurrent] = useState(storedTheme);
+/** Dark or light mode, saved on this device (GAME_DESIGN.md 13.35). */
+function AppearanceSetting() {
+  const [current, setCurrent] = useState(storedMode);
 
   return (
     <section>
-      <h2 className="mb-2 px-1 text-footnote uppercase text-muted">Theme</h2>
-      <div role="radiogroup" aria-label="Theme" className="divide-y divide-line rounded-xl bg-surface">
-        {THEMES.map(({ id, name, colors }) => (
+      <h2 className="mb-2 px-1 text-footnote uppercase text-muted">Appearance</h2>
+      <div role="radiogroup" aria-label="Appearance" className="divide-y divide-line rounded-xl bg-surface">
+        {MODES.map(({ id, name }) => (
           <button
             key={id}
             role="radio"
             aria-checked={current === id}
             onClick={() => {
-              saveTheme(id);
+              saveMode(id);
               setCurrent(id);
             }}
-            className="flex w-full items-center gap-4 p-4 text-left"
+            className="flex min-h-12 w-full items-center gap-4 p-4 text-left"
           >
-            <span className="flex shrink-0 overflow-hidden rounded-md ring-1 ring-white/15" aria-hidden>
-              {[colors.canvas, colors.surface2, colors.muted, colors.accent].map((c, i) => (
-                <span key={i} className="h-8 w-7" style={{ backgroundColor: c }} />
-              ))}
-            </span>
             <span className="flex-1">{name}</span>
             {current === id && <Check size={20} className="text-accent" />}
           </button>
@@ -500,7 +492,7 @@ export default function SettingsPage() {
 
       <NotificationSettings uid={profile.uid} />
 
-      <ThemeSetting />
+      <AppearanceSetting />
 
       {user && <SignInMethods user={user} username={profile.username} />}
 

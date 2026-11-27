@@ -58,7 +58,7 @@ export function SetPicker({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="mb-0 mt-auto w-full max-w-none rounded-t-2xl bg-surface p-0 text-white backdrop:bg-black/70 lg:m-auto lg:max-w-sm lg:rounded-2xl"
+      className="mb-0 mt-auto w-full max-w-none rounded-t-2xl bg-surface p-0 text-fg backdrop:bg-black/70 lg:m-auto lg:max-w-sm lg:rounded-2xl"
     >
       {open && (
         <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">

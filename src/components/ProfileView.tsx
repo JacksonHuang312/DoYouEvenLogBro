@@ -158,7 +158,7 @@ function ProfileCard({
         >
           <UserPlus size={22} className="text-accent" />
           <span className="flex-1">Follow requests</span>
-          <span className="rounded-full bg-accent px-2 py-0.5 text-caption font-semibold text-on-accent">
+          <span className=" bg-accent px-2 py-0.5 text-caption font-semibold text-on-accent">
             {requests.length}
           </span>
         </Link>
@@ -268,7 +268,7 @@ function VisibleProfile({
                   key={m.id}
                   onClick={() => setMetric(m.id)}
                   aria-pressed={metric === m.id}
-                  className={`rounded-full px-4 py-1.5 ${metric === m.id ? "bg-accent text-on-accent" : "bg-surface lg:bg-surface-2"}`}
+                  className={` px-4 py-1.5 ${metric === m.id ? "bg-accent text-on-accent" : "bg-surface lg:bg-surface-2"}`}
                 >
                   {m.label}
                 </button>

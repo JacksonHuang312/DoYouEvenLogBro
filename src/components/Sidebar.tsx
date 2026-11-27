@@ -43,13 +43,13 @@ export function Sidebar() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-body ${
-                  active ? "bg-accent/12 font-semibold text-accent" : "text-white hover:bg-surface-2"
+                  active ? "bg-accent/12 font-semibold text-accent" : "text-fg hover:bg-surface-2"
                 }`}
               >
                 <Icon size={22} strokeWidth={active ? 2.2 : 1.8} />
                 <span className="flex-1">{label}</span>
                 {href === "/workout" && draft && (
-                  <span className="rounded-full bg-accent px-2 py-0.5 text-caption font-semibold text-on-accent">
+                  <span className=" bg-accent px-2 py-0.5 text-caption font-semibold text-on-accent">
                     In progress
                   </span>
                 )}
@@ -62,7 +62,7 @@ export function Sidebar() {
       <div className="flex items-center gap-3 border-t border-line px-4 py-4">
         <Avatar photoURL={profile.photoURL} name={profile.username} size={36} />
         <span className="min-w-0 flex-1 truncate text-headline">{profile.username}</span>
-        <button onClick={signOut} aria-label="Sign out" title="Sign out" className="rounded-md p-2 text-muted hover:text-white">
+        <button onClick={signOut} aria-label="Sign out" title="Sign out" className="rounded-md p-2 text-muted hover:text-fg">
           <LogOut size={20} />
         </button>
       </div>

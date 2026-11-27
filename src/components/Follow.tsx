@@ -74,7 +74,7 @@ export function FollowButton({ target, block = false }: { target: UserProfile; b
       onClick={onClick}
       disabled={!status || busy}
       className={`shrink-0 rounded-lg px-4 py-1.5 font-semibold disabled:opacity-60 ${block ? "w-full py-2.5" : ""} ${
-        filled ? "bg-accent text-on-accent" : "bg-surface-2 text-white"
+        filled ? "bg-accent text-on-accent" : "bg-surface-2 text-fg"
       } ${status ? "" : "invisible"}`}
     >
       {label}

@@ -1,22 +1,32 @@
 @import "tailwindcss";
 
 /*
- * iOS-native dark palette: pure black, iOS gray surfaces, mint brand accent.
- * Mint is light, so anything filled with it uses on-accent text, never white.
- * This is the Default theme; the others (src/lib/themes.ts) override these colors on <html data-theme>.
+ * The screens from before the RPG (Settings, Profile, the feed, the workout logger...) use these
+ * names. Since the restyle (GAME_DESIGN.md 13.35) they all point at the RPG palette below, so every
+ * screen shares one look and follows dark and light mode. The old per-user colour themes are gone.
  */
 @theme {
-  /* System font: SF Pro on Apple devices, Segoe UI on Windows, Roboto on Android. */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  /* The RPG body font everywhere (IBM Plex Mono); headings use Barlow Condensed (see below). */
+  --font-sans: var(--font-plex), ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: var(--font-plex), ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-canvas: #000000;
-  --color-surface: #1c1c1e;
-  --color-surface-2: #2c2c2e;
-  --color-line: #38383a;
-  --color-muted: #8e8e93;
-  --color-accent: #30d5a0;
-  --color-on-accent: #00261a;
+  --color-canvas: var(--color-rpg-bg);
+  --color-surface: var(--color-rpg-surface);
+  --color-surface-2: var(--color-rpg-surface-2);
+  --color-line: var(--color-rpg-line);
+  --color-muted: var(--color-rpg-muted);
+  --color-accent: var(--color-rpg-accent);
+  --color-on-accent: var(--color-rpg-on-accent);
+  /* The main text colour: what the old screens wrote as text-white. */
+  --color-fg: var(--color-rpg-text);
+
+  /* Flat, like the RPG screens (7.1): cards and buttons have square corners. Round things (avatars) use rounded-full. */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
 
   /* Apple's Dynamic Type scale (default size), as text-large-title, text-headline, etc. */
   --text-large-title: 2.125rem;
@@ -48,13 +58,16 @@
 }
 
 /*
- * The RPG look (GAME_DESIGN.md 7.1): flat, fixed colors, one accent. Separate from the themes in
- * src/lib/themes.ts, which only override the --color-* names above, so these never change with a theme.
+ * The RPG look (GAME_DESIGN.md 7.1): flat, one accent. These are the dark mode values; light mode
+ * overrides them under <html data-mode="light"> (below). Rarity colours carry meaning, so light
+ * mode only darkens them enough to read on a light ground.
  * Used by the Train/Quests/Battle/Hero screens and the bottom nav (bg-rpg-*, text-rpg-*, font-rpg-*).
  */
 @theme {
   --color-rpg-bg: #101113;
   --color-rpg-surface: #17181b;
+  --color-rpg-surface-2: #202226;
+  --color-rpg-on-accent: #101113;
   --color-rpg-line: #26282c;
   --color-rpg-line-soft: #1d1f22;
   --color-rpg-line-strong: #33363b;
@@ -83,8 +96,50 @@
   color-scheme: dark;
 }
 
+/*
+ * Light mode (13.35), a first draft for Jackson to adjust: a warm off-white ground matching the
+ * dark mode's warm text, the same one-accent rule, and rarity colours darkened to stay readable.
+ * Unlayered, so it beats Tailwind's @theme variables (which live in a cascade layer).
+ */
+:root[data-mode="light"] {
+  color-scheme: light;
+  --color-rpg-bg: #f4f2ec;
+  --color-rpg-surface: #fbfaf7;
+  --color-rpg-surface-2: #ebe8e0;
+  --color-rpg-line: #dcd8ce;
+  --color-rpg-line-soft: #e8e5dd;
+  --color-rpg-line-strong: #c4bfb3;
+  --color-rpg-text: #1a1b1e;
+  --color-rpg-text-2: #48453f;
+  --color-rpg-muted: #6b675f;
+  --color-rpg-accent: #2862d0;
+  --color-rpg-on-accent: #ffffff;
+  --color-rpg-good: #2c7d50;
+  --color-rpg-warn: #94660f;
+  --color-rpg-bad: #b4443a;
+  --color-rpg-common: #6b675f;
+  --color-rpg-uncommon: #2c7d50;
+  --color-rpg-rare: #2862d0;
+  --color-rpg-epic: #6c4dc9;
+  --color-rpg-legendary: #94660f;
+  --color-rpg-mythic: #b43a39;
+}
+
+/*
+ * Headings on every screen read like the RPG ones: Barlow Condensed, upper case. In @layer base, so a
+ * heading's own utilities (normal-case for an exercise name, a size) still win.
+ */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-rpg-head);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+}
+
 body {
-  @apply bg-canvas text-white;
+  @apply bg-canvas text-fg;
   /* No grey flash when tapping buttons on mobile. */
   -webkit-tap-highlight-color: transparent;
   /* App-like: taps and drags never highlight text. Things worth copying get a copy button instead. */

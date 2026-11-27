@@ -34,7 +34,7 @@ export function DialogHost() {
       onClick={(e) => {
         if (e.target === e.currentTarget) closeCurrentDialog(false);
       }}
-      className="m-auto w-[calc(100%-3rem)] max-w-xs overflow-hidden rounded-2xl bg-surface p-0 text-white shadow-2xl backdrop:bg-black/70"
+      className="m-auto w-[calc(100%-3rem)] max-w-xs overflow-hidden rounded-2xl bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/70"
     >
       {request && (
         <div>

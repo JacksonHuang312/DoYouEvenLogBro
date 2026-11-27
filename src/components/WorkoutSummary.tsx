@@ -199,7 +199,7 @@ export function SetList({ sets, unit }: { sets: LoggedSet[]; unit: Unit }) {
           <span className="w-5 text-center text-muted">{labels[i]}</span>
           <span className="flex-1 tabular-nums">{formatSet(unit, s, scale)}</span>
           {s.record && (
-            <span className="flex items-center gap-1 rounded-full bg-amber-400/15 px-2 py-0.5 text-footnote font-medium text-amber-400">
+            <span className="flex items-center gap-1  bg-amber-400/15 px-2 py-0.5 text-footnote font-medium text-amber-400">
               <Trophy size={12} />
               {RECORD_LABEL[s.record]}
             </span>
