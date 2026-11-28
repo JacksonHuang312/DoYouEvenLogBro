@@ -16,9 +16,9 @@ export function EditRoutine() {
   const routine = routines.find((r) => r.id === id);
   if (!routine) {
     return (
-      <div className="py-10 text-center text-muted">
+      <div className="py-10 text-center text-sm text-rpg-muted">
         Routine not found.{" "}
-        <Link href="/workout" className="text-accent">
+        <Link href="/workout" className="text-rpg-accent">
           Back to workouts
         </Link>
       </div>

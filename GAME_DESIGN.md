@@ -964,3 +964,10 @@ Phase 8 (9.1), the fifth screen: the + tab's start screen, the active workout, i
 - **Big text in fields on phones:** globals.css keeps every field at max(16px, 1em) on touch screens so iOS doesn't zoom; 1em is the parent's size, so the workout name and title set their size on a wrapper and stay big on the phone.
 - Nothing about what the logger does changed. Checked at 390px in dark and light mode with an exercise, a checked warm-up set, the rest timer running, both pickers, the Save step and Edit workout on a seeded workout (emulator data only): no overflow, every control at least 44px. Lint, `tsc`, vitest and the whole e2e suite (75) pass.
 - Not changed: the routine editor (next screen, though it already shares the rest picker and number fields) and the Create custom exercise form's two native selects (13.40).
+
+### 13.42 Routine editor in the RPG layout (built 2026-11-28)
+Phase 8 (9.1), the sixth screen: Create Routine and Edit Routine.
+- **Header:** the sticky RPG header used by the workout screens (13.41): a "‹ Cancel" line over CREATE ROUTINE / EDIT ROUTINE, Save as the primary button. The routine's title field is a Barlow heading on its own hairline row, big on phones too (its size sits on a wrapper, as in 13.41).
+- **Exercises:** one hairline section each (no filled card): the picture, the name in its own case in the accent, a 44px remove button; Sets with 44px square − / + buttons; the rest button (13.41); Target reps, the weight step and the summary line unchanged in wording, with the warning in the RPG red. Add Exercise is the primary button.
+- The workout start screen's routine card (13.41) and the "Routine not found" message use the RPG colours.
+- Nothing about what routines do changed. Checked at 390px in dark and light mode on Edit Routine (a seeded routine with a target rep range and one without) and an empty Create Routine (emulator data only): no overflow, every control at least 44px. Lint, `tsc`, vitest and the routines and workout-targets e2e specs pass.
