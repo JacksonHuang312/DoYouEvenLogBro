@@ -136,9 +136,9 @@ export const CAMPAIGN_CHAPTERS: CampaignChapter[] = [
 ];
 
 /**
- * Raid bosses (GAME_DESIGN.md 13.30): one a week for everyone, in this order. A FIRST DRAFT by Claude
- * for Jackson to review: rename, rewrite or replace any of them. They have no stat minimums (a raid
- * checks each member's level and power) and no icons of their own yet.
+ * Raid bosses (GAME_DESIGN.md 13.30): one a week for everyone, in this order. Drafted by Claude, names
+ * and epithets approved by Jackson as they are (13.49). They have no stat minimums (a raid checks each
+ * member's level and power) and no icons of their own yet.
  *
  *   cleave    Its big hit lands on the whole party, so a healer and a fourth member help.
  *   bestWith  The party size it is meant to favour (shown in the lobby); any size from 2 to 4 may fight it.

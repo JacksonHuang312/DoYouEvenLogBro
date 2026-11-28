@@ -12,7 +12,7 @@ import { addDays } from "./time";
 const WEEK = "2026-10-11";
 const member = (uid: string, level: number, power: number, lastRaidWeek: string | null = null): RaidMember => ({ uid, level, power, lastRaidWeek });
 
-describe("the raid boss list (a draft for Jackson)", () => {
+describe("the raid boss list (approved by Jackson, 13.49)", () => {
   test("ids are unique, never reuse another boss's, and every boss is ready to fight", () => {
     const ids = RAID_BOSSES.map((b) => b.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -268,7 +268,7 @@ describe("running a raid", () => {
     expect(out.rewards.every((r) => r.coins === 0 && r.scrap === 0 && r.drop == null)).toBe(true);
   });
 
-  test("every draft boss can be beaten by a strong party of three and of four, and beats a weak one", () => {
+  test("every raid boss can be beaten by a strong party of three and of four, and beats a weak one", () => {
     for (let w = 0; w < RAID_BOSSES.length; w++) {
       const weekId = addDays(WEEK, 7 * w);
       const name = raidBoss(weekId).name;
