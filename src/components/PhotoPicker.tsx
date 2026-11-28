@@ -38,7 +38,7 @@ export function PhotoPicker({
     }
   }
 
-  const btn = "flex items-center gap-1.5 rounded-lg bg-surface-2 px-3 py-2 text-sm disabled:opacity-40";
+  const btn = "flex min-h-11 items-center gap-1.5 border border-rpg-line-strong px-3 text-[13px] text-rpg-text-2 disabled:opacity-40";
 
   return (
     <div className="flex items-center gap-4">
@@ -52,15 +52,15 @@ export function PhotoPicker({
             <ImageUp size={16} /> Upload
           </button>
           {value && (
-            <button type="button" disabled={busy} onClick={() => onChange(null)} className={`${btn} text-red-400`}>
+            <button type="button" disabled={busy} onClick={() => onChange(null)} className={`${btn} text-rpg-bad`}>
               <Trash2 size={16} /> Remove
             </button>
           )}
         </div>
-        <p className="text-xs text-muted">
+        <p className="text-[11px] leading-snug text-rpg-muted">
           {busy ? "Processing..." : value ? "Looking good." : "Optional. Without a photo it gets the default image."}
         </p>
-        {error && <p className="text-xs text-red-400">{error}</p>}
+        {error && <p className="text-[11px] text-rpg-bad">{error}</p>}
       </div>
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
       <input ref={uploadRef} type="file" accept="image/*" hidden onChange={onFile} />

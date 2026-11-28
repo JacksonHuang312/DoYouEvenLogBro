@@ -34,7 +34,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         <h2 id="sheet-title" className="font-rpg-head text-2xl font-semibold uppercase">
           {title}
         </h2>
-        <button onClick={onClose} aria-label="Close" className="flex h-11 w-11 items-center justify-center text-rpg-text-2">
+        <button type="button" onClick={onClose} aria-label="Close" className="flex h-11 w-11 items-center justify-center text-rpg-text-2">
           <X size={20} aria-hidden />
         </button>
       </div>

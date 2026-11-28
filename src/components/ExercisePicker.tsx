@@ -1,15 +1,14 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
 import { memo, useCallback, useDeferredValue, useMemo, useState } from "react";
 import { EQUIPMENT, MUSCLES, searchExercises, useExercises } from "@/lib/exercises";
 import type { Exercise } from "@/lib/types";
 import { CustomExerciseForm } from "./CustomExerciseForm";
-import { Sheet } from "./rpg/Sheet";
+import { ListPicker } from "./ListPicker";
 import { FIELD } from "./settingsUi";
 import { ExerciseThumb } from "./ui";
 
-/** One filter: a button showing the choice, opening the app's own list (like Auto-salvage), not the phone's picker. */
+/** One filter (the app's own list sheet, 13.40): "All …" first, then every option. */
 function FilterPicker({
   label,
   allLabel,
@@ -23,48 +22,8 @@ function FilterPicker({
   value: string;
   onChange: (value: string) => void;
 }) {
-  const [open, setOpen] = useState(false);
   const choices = [{ value: "", text: allLabel }, ...options.map((o) => ({ value: o, text: o }))];
-  const current = value || allLabel;
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        aria-label={`${label}: ${current}`}
-        className="flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 border border-rpg-line-strong px-3 text-[13px] capitalize text-rpg-text"
-      >
-        <span className="truncate">{current}</span>
-        <ChevronDown size={14} aria-hidden className="shrink-0 text-rpg-muted" />
-      </button>
-      {open && (
-        <Sheet title={label} onClose={() => setOpen(false)}>
-          <ul role="radiogroup" aria-label={label}>
-            {choices.map((c) => {
-              const picked = c.value === value;
-              return (
-                <li key={c.value} className="border-b border-rpg-line-soft">
-                  <button
-                    role="radio"
-                    aria-checked={picked}
-                    onClick={() => {
-                      onChange(c.value);
-                      setOpen(false);
-                    }}
-                    className={`flex min-h-12 w-full items-center justify-between gap-3 px-5 text-left text-sm capitalize ${picked ? "text-rpg-text" : "text-rpg-text-2"}`}
-                  >
-                    {c.text}
-                    {picked && <Check size={16} aria-hidden className="text-rpg-accent" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </Sheet>
-      )}
-    </>
-  );
+  return <ListPicker label={label} value={value} onChange={onChange} groups={[{ choices }]} />;
 }
 
 /** Search box plus muscle/equipment filters, shared by the picker and the Exercises tab. */

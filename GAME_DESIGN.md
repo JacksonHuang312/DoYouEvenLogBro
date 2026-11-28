@@ -1015,3 +1015,11 @@ The raid balance run Jackson asked for (13.33), with draft numbers from 13.29 an
 
 ### 13.49 Raid boss names approved (2026-11-28)
 Jackson reviewed the six draft raid bosses of 13.30 and kept all of them as they are: The Hollow Colossus, Mother of Thorns, The Drowned Regent, Karrow the Bell Breaker, Ashmaw Wyrm and The Long Night, with their epithets, types, preferred party sizes and weekly order. Their code comment and tests no longer call them a draft. Still to come: their own icons, from Jackson's Figma sheets (art is last).
+
+### 13.50 The custom exercise form in the RPG layout, with the app's own lists (built 2026-11-28)
+The rest of Jackson's picker request (13.40 did the filters). The New exercise form opens from Exercises › + Custom and from Create in the workout's Add exercises picker.
+- **Muscle and Equipment are the app's own lists:** each is a button showing the choice that opens a bottom sheet with a tick on the picked one, like the filters and Auto-salvage. The muscle list keeps its grouping: the 17 sub-muscles under small headings for the stat they train (chest, back, shoulders, arms, legs, core), still the only muscles firestore.rules allows. The sheet is a shared component, `src/components/ListPicker.tsx`, which the exercise filters now use too.
+- **Fixed:** the native Equipment select sized itself to its longest option and stuck out 15px past the form on a 390px phone, and both selects were 38px tall. The new buttons share the row and are 44px.
+- **RPG look:** a Barlow NEW EXERCISE heading with no filled card (it sits in the screen's own hairline section), a square RPG name field, Cancel outlined and Create exercise as the primary button; the photo buttons (Take Photo, Upload, Remove) are outlined and 44px.
+- The shared bottom sheet's close button is now `type="button"`, so closing a sheet opened inside a form never submits it.
+- Checked at 390px in dark and light mode, with the muscle sheet open. Lint, `tsc`, vitest and the exercises (a new step: create a custom exercise through both sheets, the form fits and its controls are 44px), routines and workout-targets e2e specs pass.
