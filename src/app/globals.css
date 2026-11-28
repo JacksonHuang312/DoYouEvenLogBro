@@ -94,6 +94,8 @@
   --color-rpg-epic: #a98bf0;
   --color-rpg-legendary: #d9a441;
   --color-rpg-mythic: #e0605f;
+  /* An empty gear slot's tile: near-black like the item tiles in dark mode, a light grey in light (13.47). */
+  --color-rpg-empty-tile: #0e0f11;
 }
 
 @theme inline {
@@ -115,23 +117,24 @@
   --color-rpg-bg: #f4f2ec;
   --color-rpg-surface: #fbfaf7;
   --color-rpg-surface-2: #ebe8e0;
-  --color-rpg-line: #dcd8ce;
+  --color-rpg-line: #d3cec3;
   --color-rpg-line-soft: #e8e5dd;
-  --color-rpg-line-strong: #c4bfb3;
+  --color-rpg-line-strong: #9a9486;
   --color-rpg-text: #1a1b1e;
   --color-rpg-text-2: #48453f;
   --color-rpg-muted: #6b675f;
   --color-rpg-accent: #2862d0;
   --color-rpg-on-accent: #ffffff;
-  --color-rpg-good: #2c7d50;
-  --color-rpg-warn: #94660f;
-  --color-rpg-bad: #b4443a;
+  --color-rpg-good: #256b44;
+  --color-rpg-warn: #7d5509;
+  --color-rpg-bad: #9e3a31;
   --color-rpg-common: #6b675f;
-  --color-rpg-uncommon: #2c7d50;
+  --color-rpg-uncommon: #256b44;
   --color-rpg-rare: #2862d0;
   --color-rpg-epic: #6c4dc9;
-  --color-rpg-legendary: #94660f;
+  --color-rpg-legendary: #7d5509;
   --color-rpg-mythic: #b43a39;
+  --color-rpg-empty-tile: #ebe8e0;
 }
 
 /*

@@ -995,3 +995,11 @@ Jackson's step 2: every screen checked in light mode at 390px (Train, Quests, Ba
 - **Fixed:** the Started date and time field on Save and Edit workout forced a dark colour scheme, so in light mode its calendar icon was white on a light field and its picker opened dark. It now follows the page's own mode.
 - **Measured, not changed yet (a palette proposal for Jackson):** text passes 4.5:1 on the page in light mode, but outlined buttons' borders are 1.6:1, the XP bar's track is 1.3:1, the warm-up / drop / failure set labels on their tinted chips are 3.5 to 4.0:1, and green, gold and red on the grey fields are about 4.1:1. Empty equipment slots stay as near-black tiles.
 - Lint, `tsc`, vitest and the workout-targets and effort e2e specs pass.
+
+### 13.47 Light mode pass, part 2: Jackson's palette changes (built 2026-11-28)
+Jackson saw 13.46's side-by-side comparison and said to apply all of it. Light mode only; dark mode is unchanged.
+- **Outlines:** `line-strong` #c4bfb3 → #9a9486 (outlined buttons and fields, 1.6:1 → 2.7:1 against the page).
+- **Hairlines and the XP bar's track:** `line` #dcd8ce → #d3cec3.
+- **Status colours:** warn and Legendary #94660f → #7d5509; good and Uncommon #2c7d50 → #256b44; bad #b4443a → #9e3a31. The warm-up and failure set labels on their tinted chips go from 3.5 / 3.7:1 to about 4.4:1; on the grey fields they are now above 5:1.
+- **Empty gear slots:** a new palette value `--color-rpg-empty-tile`, near-black in dark mode (as before) and the light grey #ebe8e0 in light mode, so an empty slot no longer shows as a black square on the light page. Item tiles with art keep their dark rarity tiles in both modes.
+- Checked at 390px in light (Hero · Gear, Battle) and dark (Hero · Gear unchanged). Lint, `tsc`, vitest and the gear, shop and titles e2e specs pass.

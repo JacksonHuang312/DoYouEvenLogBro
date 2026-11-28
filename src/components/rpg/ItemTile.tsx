@@ -39,7 +39,7 @@ export function ItemTile({
         width: size,
         height: size,
         background: empty
-          ? "#0e0f11"
+          ? "var(--color-rpg-empty-tile, #0e0f11)"
           : "radial-gradient(circle at 50% 38%, color-mix(in srgb, currentColor 62%, #0c0d10) 0%, color-mix(in srgb, currentColor 22%, #0c0d10) 55%, #0a0b0d 100%)",
         border: `1px solid color-mix(in srgb, currentColor ${empty ? 35 : 75}%, transparent)`,
         boxShadow: empty
