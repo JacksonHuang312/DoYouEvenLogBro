@@ -73,10 +73,15 @@ describe("a party of one is the solo fight", () => {
 });
 
 describe("the boss grows with the party", () => {
-  test("health per member, and faster attacks, since only one member is hit at a time", () => {
+  test("health by party size, and faster attacks, since only one member is hit at a time", () => {
     const one = buildRaidFoe("Boss", POWER, 1);
     const four = buildRaidFoe("Boss", POWER, 4);
-    expect(four.maxHp).toBe(Math.round(one.maxHp * (1 + 3 * RAID.hpPerExtraMember)));
+    // Health follows the per-size table (13.48), not a straight line per member.
+    expect(RAID.hpBySize[0]).toBe(1);
+    for (const size of [2, 3, 4]) {
+      expect(buildRaidFoe("Boss", POWER, size).maxHp, `size ${size}`).toBe(Math.round(one.maxHp * RAID.hpBySize[size - 1]));
+    }
+    expect([...RAID.hpBySize].sort((a, b) => a - b)).toEqual([...RAID.hpBySize]);
     expect(four.attackEverySec).toBeCloseTo(one.attackEverySec / (1 + 3 * RAID.attackRatePerExtraMember));
     expect(four.atk).toBe(one.atk);
     expect(four.def).toBe(one.def);

@@ -4,6 +4,7 @@ import { baseItem } from "./catalog";
 import { balancedHero } from "./combatTuning";
 import { BOSS_DROPS, RAID, RARITIES, type ClassId } from "./config";
 import { fightWeek } from "./fights";
+import { simulateParty } from "./party";
 import { checkParty, raidBoss, raidedThisWeek, raidEncounter, raidRewards, raidTierFor, RAID_TIERS, runRaid, type RaidMember } from "./raids";
 import { DAY, T0 } from "./test-helpers";
 import { addDays } from "./time";
@@ -173,6 +174,71 @@ describe("what a raid pays", () => {
     expect(raidRewards({ won: true, tier: 3, members, seed: "same" })).toEqual(a);
     const withThird = raidRewards({ won: true, tier: 3, members: [...members, member("c", 60, 350)], seed: "same" });
     expect(withThird.find((r) => r.uid === "low")!.drop).toEqual(a.find((r) => r.uid === "low")!.drop);
+  });
+});
+
+describe("raid balance (13.48)", () => {
+  const RUNS = 60;
+  const BALANCED: ClassId[][] = [
+    ["vanguard", "striker"],
+    ["vanguard", "striker", "cleric"],
+    ["vanguard", "striker", "striker", "cleric"],
+  ];
+  const weekOf = (bossIndex: number) => addDays("1970-01-04", 7 * bossIndex);
+  /** Win share at tier 3 for `classes` at `ratio` × the recommended power, against `foe` (default: the encounter's). */
+  const winShare = (bossIndex: number, classes: ClassId[], ratio = 1, foe = raidEncounter(weekOf(bossIndex), 3, classes.length).foe) => {
+    const heroes = classes.map((c) => balancedHero(350 * ratio, c));
+    let won = 0;
+    for (let i = 0; i < RUNS; i++) if (simulateParty(heroes, foe, `bal-${bossIndex}-${i}`).won) won++;
+    return won / RUNS;
+  };
+
+  test("the boss's health at its preferred party size is cut by RAID.bestWithHp", () => {
+    RAID_BOSSES.forEach((boss, bi) => {
+      const at = (size: number) => raidEncounter(weekOf(bi), 3, size).foe.maxHp;
+      const one = raidEncounter(weekOf(bi), 3, 1).foe.maxHp;
+      for (const size of [2, 3, 4]) {
+        const share = size === boss.bestWith ? RAID.bestWithHp : 1;
+        // Within rounding: the engine rounds the boss's base health before scaling it.
+        const expected = one * RAID.hpBySize[size - 1] * share;
+        expect(Math.abs(at(size) - expected) / expected, `${boss.name} x${size}`).toBeLessThan(0.001);
+      }
+    });
+  });
+
+  test("at the recommended power, balanced parties of 2, 3 and 4 win about as often: most of the time", () => {
+    const bySize = BALANCED.map((classes) => RAID_BOSSES.reduce((sum, _, bi) => sum + winShare(bi, classes), 0) / RAID_BOSSES.length);
+    for (const [i, share] of bySize.entries()) {
+      expect(share, `size ${BALANCED[i].length}`).toBeGreaterThanOrEqual(0.6);
+      expect(share, `size ${BALANCED[i].length}`).toBeLessThanOrEqual(0.92);
+    }
+    // No size runs away with it (it was 59 / 40 / 85% before 13.48).
+    expect(Math.max(...bySize) - Math.min(...bySize)).toBeLessThanOrEqual(0.15);
+  });
+
+  test("power still decides: 90% mostly loses, 110% nearly always wins", () => {
+    const at = (ratio: number) => RAID_BOSSES.reduce((sum, _, bi) => sum + winShare(bi, BALANCED[1], ratio), 0) / RAID_BOSSES.length;
+    expect(at(0.9)).toBeLessThanOrEqual(0.35);
+    expect(at(1.1)).toBeGreaterThanOrEqual(0.9);
+  });
+
+  test("each boss is clearly easier for the party size it is best with", () => {
+    RAID_BOSSES.forEach((boss, bi) => {
+      const classes = boss.bestWith === 4 ? BALANCED[2] : BALANCED[1];
+      const discounted = raidEncounter(weekOf(bi), 3, boss.bestWith).foe;
+      const full = { ...discounted, maxHp: Math.round(discounted.maxHp / RAID.bestWithHp) };
+      const edge = winShare(bi, classes, 1, discounted) - winShare(bi, classes, 1, full);
+      // About 15 points where there is room (Jackson, 2026-11-28); a boss already won nearly always can't gain much.
+      expect(edge >= 0.1 || winShare(bi, classes, 1, discounted) >= 0.95, `${boss.name}: +${Math.round(edge * 100)} points`).toBe(true);
+    });
+  });
+
+  test("The Drowned Regent is a damage race a balanced party can still win", () => {
+    const regent = RAID_BOSSES.findIndex((b) => b.id === "raid-drowned-regent");
+    expect(winShare(regent, ["vanguard", "striker", "cleric"])).toBeGreaterThanOrEqual(0.7);
+    expect(winShare(regent, ["vanguard", "vanguard", "striker", "cleric"])).toBeGreaterThanOrEqual(0.7);
+    // Damage still matters most: a tank and a healer alone rarely make it.
+    expect(winShare(regent, ["vanguard", "cleric"])).toBeLessThanOrEqual(0.3);
   });
 });
 

@@ -20,15 +20,15 @@ export type RaidMechanics = FoeMechanics & { cleave?: boolean };
 
 /**
  * A raid boss for a party of `size`. `power` is the recommended battle power of each member. Its
- * health grows with the party; it attacks faster with more members, because only one of them is
- * hit at a time. With `size` 1 it is the same enemy `buildFoe` makes.
+ * health grows with the party (RAID.hpBySize); it attacks faster with more members, because only one
+ * of them is hit at a time. With `size` 1 it is the same enemy `buildFoe` makes.
  */
 export function buildRaidFoe(name: string, power: number, size: number, m: RaidMechanics = {}): RaidFoe {
   const base = buildFoe(name, power, m);
   const extra = Math.max(0, size - 1);
   return {
     ...base,
-    maxHp: Math.max(1, Math.round(base.maxHp * (1 + extra * RAID.hpPerExtraMember))),
+    maxHp: Math.max(1, Math.round(base.maxHp * RAID.hpBySize[Math.min(size, RAID.hpBySize.length) - 1])),
     attackEverySec: base.attackEverySec / (1 + extra * RAID.attackRatePerExtraMember),
     cleave: m.cleave ?? false,
   };

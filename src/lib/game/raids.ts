@@ -40,9 +40,11 @@ export function raidEncounter(weekId: string, tier: number, size: number): RaidE
   const boss = raidBoss(weekId);
   const power = RAID.tierPower[i];
   const mechanics = { ...BOSS_TYPES[boss.type], ...(boss.tweak ?? {}) };
+  // Easier at the party size it is best with (13.48): a share of its health off at that size only.
+  const hp = (mechanics.hp ?? 1) * (size === boss.bestWith ? RAID.bestWithHp : 1);
   return {
     boss,
-    foe: buildRaidFoe(boss.name, power, size, { ...mechanics, atk: (mechanics.atk ?? 1) * RAID.bossAtk, cleave: boss.cleave ?? false }),
+    foe: buildRaidFoe(boss.name, power, size, { ...mechanics, hp, atk: (mechanics.atk ?? 1) * RAID.bossAtk, cleave: boss.cleave ?? false }),
     tier: i + 1,
     power,
     minLevel: RAID.tierLevels[i],

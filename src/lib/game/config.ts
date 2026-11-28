@@ -817,8 +817,14 @@ export const CAMPAIGN = {
 export const RAID = {
   minParty: 2,
   maxParty: 4,
-  /** The boss's health grows by this share of its base for each member past the first: 4 players, 4.45 × the health. */
-  hpPerExtraMember: 1.15,
+  /**
+   * The boss's health for a party of 1 to 4, as a multiple of the same boss alone (13.48). Tuned so a
+   * balanced party of any size at the recommended power wins about 3 times in 4: a straight +115% per
+   * member (13.29) left trios at about 40% and fours at about 85%, because a healer adds little damage.
+   */
+  hpBySize: [1, 2.0, 3.05, 4.8],
+  /** At the party size a raid boss is best with, its health is this share of the table above: about 15 points more wins (13.48). */
+  bestWithHp: 0.92,
   /**
    * The boss attacks this much faster for each member past the first, since only one of them is hit
    * at a time. First sweep (2026-11-16, equal power, plain boss): a tank + damage + healer trio wins
