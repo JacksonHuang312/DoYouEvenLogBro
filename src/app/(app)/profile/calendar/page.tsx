@@ -1,11 +1,12 @@
 "use client";
 
-import { Flame, Moon } from "lucide-react";
+import { ChevronLeft, Flame, Moon } from "lucide-react";
 import Link from "next/link";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useProfile } from "@/components/AuthProvider";
 import { Spinner } from "@/components/Spinner";
-import { BackHeader } from "@/components/ui";
+import { RpgScreen } from "@/components/rpg/RpgScreen";
+import { TabHeader } from "@/components/rpg/TabHeader";
 import { workoutPath } from "@/lib/social";
 import type { Workout } from "@/lib/types";
 import { useWorkouts } from "@/lib/useWorkouts";
@@ -89,20 +90,29 @@ export default function CalendarPage() {
   const rest = workouts && restDays(workouts, now);
 
   return (
-    <div>
-      <div className="sticky top-0 z-10 -mx-4 bg-canvas px-4">
-        <BackHeader title="Calendar" href="/profile" />
-        <div className="-mx-4 -mt-4 grid grid-cols-2 divide-x divide-line border-y border-line bg-surface py-3 text-center">
+    <RpgScreen>
+      {/* The RPG header, the streak line and the weekdays stay on screen while the months scroll (GAME_DESIGN.md 13.45). */}
+      <div className="sticky top-0 z-10 bg-rpg-bg">
+        <TabHeader
+          kicker={
+            <Link href="/profile" className="-my-3 inline-flex min-h-11 items-center gap-0.5 text-rpg-accent">
+              <ChevronLeft size={14} aria-hidden />
+              Profile
+            </Link>
+          }
+          title="Calendar"
+        />
+        <div className="grid grid-cols-2 divide-x divide-rpg-line border-b border-rpg-line py-3 text-center text-sm">
           <span className="flex items-center justify-center gap-2">
-            <Flame size={20} className="fill-orange-500 text-orange-500" />
+            <Flame size={18} className="fill-rpg-warn text-rpg-warn" aria-hidden />
             {workouts ? weekStreak(workouts, now) : "-"} week streak
           </span>
           <span className="flex items-center justify-center gap-2">
-            <Moon size={20} className="fill-accent text-accent" />
+            <Moon size={18} className="fill-rpg-accent text-rpg-accent" aria-hidden />
             {rest ?? "-"} rest {rest === 1 ? "day" : "days"}
           </span>
         </div>
-        <div className="-mx-4 grid grid-cols-7 border-b border-line bg-surface py-2 text-center text-sm text-muted">
+        <div className="grid grid-cols-7 border-b border-rpg-line px-3 py-2 text-center text-[11px] text-rpg-muted">
           {WEEKDAYS.map((d) => (
             <span key={d}>{d}</span>
           ))}
@@ -114,7 +124,7 @@ export default function CalendarPage() {
       ) : (
         months.map((m) => <Month key={m.getTime()} month={m} byDay={byDay} today={dayKey(new Date(now))} uid={profile.uid} />)
       )}
-    </div>
+    </RpgScreen>
   );
 }
 
@@ -135,11 +145,11 @@ function Month({
   const days = new Date(year, index + 1, 0).getDate();
 
   return (
-    <section className="mt-6">
-      <h2 className="mb-3 text-xl font-bold">
+    <section className="pb-2">
+      <h2 className="px-5 pb-3 pt-6 font-rpg-head text-xl font-semibold uppercase">
         {month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}
       </h2>
-      <div className="grid grid-cols-7">
+      <div className="grid grid-cols-7 px-3">
         {Array.from({ length: blanks }, (_, i) => (
           <div key={`blank-${i}`} />
         ))}
@@ -154,12 +164,12 @@ function Month({
 }
 
 function Day({ day, workouts, isToday, uid }: { day: number; workouts?: Workout[]; isToday: boolean; uid: string }) {
-  const cell = "flex h-[4.5rem] min-w-0 flex-col items-center border-t border-line pt-1.5";
+  const cell = "flex h-[4.5rem] min-w-0 flex-col items-center border-t border-rpg-line-soft pt-1.5";
 
   if (!workouts) {
     return (
       <div className={cell}>
-        <span className={`flex h-10 w-10 items-center justify-center text-lg ${isToday ? "font-semibold text-accent" : ""}`}>
+        <span className={`flex h-10 w-10 items-center justify-center text-sm ${isToday ? "font-semibold text-rpg-accent" : ""}`}>
           {day}
         </span>
       </div>
@@ -170,8 +180,8 @@ function Day({ day, workouts, isToday, uid }: { day: number; workouts?: Workout[
   const label = workouts.length > 1 ? `${workouts.length} workouts` : workouts[0].name;
   return (
     <Link href={workoutPath(uid, workouts[0].id)} className={cell} aria-label={`${label}, day ${day}`}>
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-on-accent text-lg">{day}</span>
-      <span className="mt-0.5 w-full truncate px-0.5 text-center text-[11px] text-muted">{label}</span>
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-rpg-accent text-sm font-semibold text-rpg-on-accent">{day}</span>
+      <span className="mt-0.5 w-full truncate px-0.5 text-center text-[10px] text-rpg-muted">{label}</span>
     </Link>
   );
 }

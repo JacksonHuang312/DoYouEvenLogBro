@@ -983,3 +983,9 @@ Phase 8 (9.1), the seventh screen.
 Phase 8 (9.1), the eighth screen: the follow lists (yours and other people's) and Follow requests.
 - The RPG tab header with a "‹ Profile" back link (to your profile, or the person's) over FOLLOWERS / FOLLOWING / FOLLOW REQUESTS; the people are hairline rows (13.43); Remove follower is in the RPG red; Accept is the primary button and Decline outlined, both 44px.
 - Checked at 390px in dark and light mode with a followed account and a pending request (emulator data only): no overflow, every control at least 44px. Lint, `tsc`, vitest and the social e2e spec (13.45) pass.
+
+### 13.45 Training calendar in the RPG layout (built 2026-11-28)
+Phase 8 (9.1), the ninth and last of the old screens on Jackson's list: Profile › Calendar.
+- The RPG tab header ("‹ Profile", CALENDAR), the week-streak and rest-days line (the flame in the RPG warn colour) and the weekday row stay on screen while the months scroll; each month is a Barlow section heading over the day grid on faint hairlines; workout days stay as round accent circles with the workout's name below, today in the accent.
+- New e2e spec `e2e/social.e2e.ts` (13.43 to 13.45): search finds a followed rival with Following; the hero's Following list with its back link; Follow requests' empty message; the calendar's streak line and a workout day link; no overflow and 44px tap targets at 390px.
+- Checked at 390px in dark and light mode with a dozen seeded workouts (emulator data only). Lint, `tsc`, vitest and the social and leaderboards e2e specs pass.
