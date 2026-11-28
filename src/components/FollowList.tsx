@@ -1,13 +1,17 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { confirmDialog, errorDialog } from "@/lib/dialog";
 import { removeFollower, useFollowerUids, useFollowingUids, useProfiles } from "@/lib/follows";
 import type { UserProfile } from "@/lib/types";
 import { useProfile } from "./AuthProvider";
 import { FollowButton, UserRow } from "./Follow";
+import { RpgScreen } from "./rpg/RpgScreen";
+import { TabHeader } from "./rpg/TabHeader";
 import { Spinner } from "./Spinner";
-import { BackHeader, OverflowMenu } from "./ui";
+import { OverflowMenu } from "./ui";
 
 /** /u/{uid}/followers and /u/{uid}/following: people with Follow buttons, newest first. */
 export function FollowList({ kind }: { kind: "followers" | "following" }) {
@@ -30,12 +34,20 @@ export function FollowList({ kind }: { kind: "followers" | "following" }) {
   }
 
   return (
-    <div>
-      <BackHeader title={kind === "followers" ? "Followers" : "Following"} href={isMe ? "/profile" : `/u/${uid}`} />
+    <RpgScreen>
+      <TabHeader
+        kicker={
+          <Link href={isMe ? "/profile" : `/u/${uid}`} className="-my-3 inline-flex min-h-11 items-center gap-0.5 text-rpg-accent">
+            <ChevronLeft size={14} aria-hidden />
+            Profile
+          </Link>
+        }
+        title={kind === "followers" ? "Followers" : "Following"}
+      />
       {!people ? (
         <Spinner />
       ) : people.length === 0 ? (
-        <p className="py-16 text-center text-muted">
+        <p className="px-5 py-16 text-center text-sm text-rpg-muted">
           {kind === "followers"
             ? "No followers yet."
             : isMe
@@ -43,7 +55,7 @@ export function FollowList({ kind }: { kind: "followers" | "following" }) {
               : "Not following anyone yet."}
         </p>
       ) : (
-        <ul className="divide-y divide-line">
+        <ul className="divide-y divide-rpg-line-soft">
           {people.map((p) => (
             <UserRow key={p.uid} user={p}>
               <FollowButton target={p} />
@@ -55,7 +67,7 @@ export function FollowList({ kind }: { kind: "followers" | "following" }) {
                         close();
                         onRemove(p);
                       }}
-                      className="w-full px-4 py-3 text-left text-red-400"
+                      className="w-full px-4 py-3 text-left text-rpg-bad"
                     >
                       Remove follower
                     </button>
@@ -66,6 +78,6 @@ export function FollowList({ kind }: { kind: "followers" | "following" }) {
           ))}
         </ul>
       )}
-    </div>
+    </RpgScreen>
   );
 }

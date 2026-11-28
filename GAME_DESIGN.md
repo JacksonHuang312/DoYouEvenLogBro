@@ -978,3 +978,8 @@ Phase 8 (9.1), the seventh screen.
 - **Person row (shared by Search, the follow lists and Follow requests):** 20px side padding, a 40px round avatar, username over the display name in small muted text, the whole name a 44px link.
 - **Follow button (shared, also on profiles):** 44px tall; Follow is the primary (light) button, Following and Requested are outlined.
 - Checked at 390px in dark and light mode (emulator data only). Lint, `tsc`, vitest and the social (13.45) and leaderboards e2e specs pass.
+
+### 13.44 Followers, Following and Follow requests in the RPG layout (built 2026-11-28)
+Phase 8 (9.1), the eighth screen: the follow lists (yours and other people's) and Follow requests.
+- The RPG tab header with a "‹ Profile" back link (to your profile, or the person's) over FOLLOWERS / FOLLOWING / FOLLOW REQUESTS; the people are hairline rows (13.43); Remove follower is in the RPG red; Accept is the primary button and Decline outlined, both 44px.
+- Checked at 390px in dark and light mode with a followed account and a pending request (emulator data only): no overflow, every control at least 44px. Lint, `tsc`, vitest and the social e2e spec (13.45) pass.
