@@ -971,3 +971,10 @@ Phase 8 (9.1), the sixth screen: Create Routine and Edit Routine.
 - **Exercises:** one hairline section each (no filled card): the picture, the name in its own case in the accent, a 44px remove button; Sets with 44px square − / + buttons; the rest button (13.41); Target reps, the weight step and the summary line unchanged in wording, with the warning in the RPG red. Add Exercise is the primary button.
 - The workout start screen's routine card (13.41) and the "Routine not found" message use the RPG colours.
 - Nothing about what routines do changed. Checked at 390px in dark and light mode on Edit Routine (a seeded routine with a target rep range and one without) and an empty Create Routine (emulator data only): no overflow, every control at least 44px. Lint, `tsc`, vitest and the routines and workout-targets e2e specs pass.
+
+### 13.43 Search, and the person row and Follow button, in the RPG layout (built 2026-11-28)
+Phase 8 (9.1), the seventh screen.
+- **Search:** the RPG tab header (SEARCH); the search box is a square RPG field with a 44px clear button; results are hairline rows; the messages use the muted RPG text.
+- **Person row (shared by Search, the follow lists and Follow requests):** 20px side padding, a 40px round avatar, username over the display name in small muted text, the whole name a 44px link.
+- **Follow button (shared, also on profiles):** 44px tall; Follow is the primary (light) button, Following and Requested are outlined.
+- Checked at 390px in dark and light mode (emulator data only). Lint, `tsc`, vitest and the social (13.45) and leaderboards e2e specs pass.

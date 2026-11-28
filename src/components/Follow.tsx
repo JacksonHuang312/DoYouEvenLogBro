@@ -73,8 +73,9 @@ export function FollowButton({ target, block = false }: { target: UserProfile; b
     <button
       onClick={onClick}
       disabled={!status || busy}
-      className={`shrink-0 rounded-lg px-4 py-1.5 font-semibold disabled:opacity-60 ${block ? "w-full py-2.5" : ""} ${
-        filled ? "bg-accent text-on-accent" : "bg-surface-2 text-fg"
+      // RPG buttons (GAME_DESIGN.md 13.43): Follow is the primary (light) one, Following / Requested outlined.
+      className={`min-h-11 shrink-0 px-4 text-[13px] font-semibold disabled:opacity-60 ${block ? "w-full" : ""} ${
+        filled ? "bg-rpg-text text-rpg-bg" : "border border-rpg-line-strong text-rpg-text-2"
       } ${status ? "" : "invisible"}`}
     >
       {label}
@@ -85,13 +86,13 @@ export function FollowButton({ target, block = false }: { target: UserProfile; b
 /** Avatar, username and name linking to the profile, with something (usually a button) on the right. */
 export function UserRow({ user, children }: { user: UserProfile; children?: React.ReactNode }) {
   return (
-    <li className="flex items-center gap-3 py-2.5">
-      <Link href={profilePath(user.uid)} className="flex min-w-0 flex-1 items-center gap-3">
-        <Avatar photoURL={user.photoURL} name={user.username} size={44} />
+    <li className="flex items-center gap-2 px-5 py-2.5 text-sm">
+      <Link href={profilePath(user.uid)} className="flex min-h-11 min-w-0 flex-1 items-center gap-3">
+        <Avatar photoURL={user.photoURL} name={user.username} size={40} />
         <span className="min-w-0">
           <span className="block truncate font-semibold">{user.username}</span>
           {user.displayName && user.displayName !== user.username && (
-            <span className="block truncate text-sm text-muted">{user.displayName}</span>
+            <span className="block truncate text-xs text-rpg-muted">{user.displayName}</span>
           )}
         </span>
       </Link>
