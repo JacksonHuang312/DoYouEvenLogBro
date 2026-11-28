@@ -10,7 +10,10 @@ import { ExerciseCard } from "@/components/ExerciseCard";
 import { ExercisePicker } from "@/components/ExercisePicker";
 import { RestTimer } from "@/components/RestTimer";
 import { Spinner } from "@/components/Spinner";
-import { OverflowMenu, PageHeader } from "@/components/ui";
+import { RpgScreen } from "@/components/rpg/RpgScreen";
+import { TabHeader } from "@/components/rpg/TabHeader";
+import { PRIMARY, SECTION, SECTION_HEAD } from "@/components/settingsUi";
+import { OverflowMenu } from "@/components/ui";
 import { WorkoutDetailsForm } from "@/components/WorkoutDetailsForm";
 import { useWorkout } from "@/components/WorkoutProvider";
 import { alertDialog, confirmDialog, errorDialog } from "@/lib/dialog";
@@ -33,38 +36,41 @@ function WorkoutHome() {
   const [expanded, setExpanded] = useState(true);
 
   return (
-    <div>
-      <PageHeader title="Workout" />
-      <button onClick={start} className="flex w-full items-center gap-3 rounded-xl bg-surface px-4 py-3.5 text-lg">
-        <Plus size={26} /> Start Empty Workout
-      </button>
+    <RpgScreen>
+      <TabHeader title="Workout" />
+      <div className="border-b border-rpg-line px-5 py-4">
+        <button onClick={start} className={`flex w-full items-center justify-center gap-2 ${PRIMARY}`}>
+          <Plus size={18} /> Start Empty Workout
+        </button>
+      </div>
 
-      <h2 className="mb-3 mt-7 text-xl font-semibold">Routines</h2>
-      <Link href="/routines/new" className="flex w-full items-center gap-3 rounded-xl bg-surface px-4 py-3.5 text-lg">
-        <ClipboardList size={24} /> New Routine
-      </Link>
-
-      <button
-        onClick={() => setExpanded((e) => !e)}
-        aria-expanded={expanded}
-        className="mt-6 flex items-center gap-2 text-lg text-muted"
-      >
-        <ChevronDown size={20} className={expanded ? "" : "-rotate-90"} />
-        My Routines ({routines?.length ?? 0})
-      </button>
+      <section className={SECTION}>
+        <h2 className={SECTION_HEAD}>Routines</h2>
+        <Link href="/routines/new" className="flex min-h-12 items-center gap-3 px-5 text-sm">
+          <ClipboardList size={18} className="text-rpg-muted" aria-hidden /> New Routine
+        </Link>
+        <button
+          onClick={() => setExpanded((e) => !e)}
+          aria-expanded={expanded}
+          className="flex min-h-12 w-full items-center gap-2 border-t border-rpg-line-soft px-5 text-sm text-rpg-muted"
+        >
+          <ChevronDown size={16} className={expanded ? "" : "-rotate-90"} aria-hidden />
+          My Routines ({routines?.length ?? 0})
+        </button>
+      </section>
 
       {expanded && (
-        <div className="mt-3 space-y-4">
+        <div>
           {!routines && <Spinner />}
           {routines?.length === 0 && (
-            <p className="py-6 text-center text-muted">Save the workouts you repeat as routines to start them in one tap.</p>
+            <p className="px-5 py-6 text-center text-sm text-rpg-muted">Save the workouts you repeat as routines to start them in one tap.</p>
           )}
           {routines?.map((r) => (
             <RoutineCard key={r.id} routine={r} uid={profile.uid} onStart={() => startRoutine(r)} />
           ))}
         </div>
       )}
-    </div>
+    </RpgScreen>
   );
 }
 
@@ -83,9 +89,9 @@ function RoutineCard({ routine, uid, onStart }: { routine: Routine; uid: string;
   }
 
   return (
-    <section className="rounded-2xl bg-surface p-4">
+    <section className="border-b border-rpg-line px-5 py-4">
       <div className="flex items-start gap-2">
-        <h3 className="flex-1 text-xl font-semibold">{routine.name}</h3>
+        <h3 className="flex-1 font-rpg-head text-xl font-semibold uppercase leading-tight">{routine.name}</h3>
         <OverflowMenu label="Routine options">
           {(close) => (
             <>
@@ -97,7 +103,7 @@ function RoutineCard({ routine, uid, onStart }: { routine: Routine; uid: string;
                   close();
                   void onDelete();
                 }}
-                className="w-full px-4 py-3 text-left text-red-400"
+                className="w-full px-4 py-3 text-left text-rpg-bad"
               >
                 Delete routine
               </button>
@@ -105,8 +111,8 @@ function RoutineCard({ routine, uid, onStart }: { routine: Routine; uid: string;
           )}
         </OverflowMenu>
       </div>
-      <p className="mb-4 mt-1 line-clamp-2 text-muted">{routine.exercises.map((e) => e.name).join(", ")}</p>
-      <button onClick={onStart} className="w-full rounded-xl bg-accent text-on-accent py-3 text-lg font-medium">
+      <p className="mb-3 mt-1 line-clamp-2 text-xs text-rpg-muted">{routine.exercises.map((e) => e.name).join(", ")}</p>
+      <button onClick={onStart} className={`w-full ${PRIMARY}`}>
         Start Routine
       </button>
     </section>
@@ -175,21 +181,25 @@ function ActiveWorkout() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-3 bg-canvas px-4 py-2">
-        <div className="flex-1">
-          <input
-            aria-label="Workout name"
-            value={draft.name}
-            onChange={(e) => update((w) => ({ ...w, name: e.target.value }))}
-            maxLength={100}
-            className="w-full bg-transparent text-lg font-semibold outline-none"
-          />
-          <div className="text-sm text-muted">
+    <RpgScreen>
+      {/* The RPG header, kept on screen: the timer as its small line, the workout's name as the title. */}
+      <div className="sticky top-0 z-10 flex items-end gap-3 border-b border-rpg-line bg-rpg-bg px-5 pb-3 pt-3">
+        <div className="min-w-0 flex-1">
+          <div className="text-xs text-rpg-muted">
             <Elapsed since={draft.startedAt} />
           </div>
+          {/* The size sits on a wrapper: on touch screens fields are max(16px, 1em) of their parent (globals.css). */}
+          <div className="font-rpg-head text-[28px] font-bold uppercase leading-tight">
+            <input
+              aria-label="Workout name"
+              value={draft.name}
+              onChange={(e) => update((w) => ({ ...w, name: e.target.value }))}
+              maxLength={100}
+              className="-my-[5px] w-full bg-transparent py-[5px] uppercase outline-none"
+            />
+          </div>
         </div>
-        <button onClick={onFinish} className="rounded-lg bg-accent text-on-accent px-4 py-2 font-semibold">
+        <button onClick={onFinish} className={PRIMARY}>
           Finish
         </button>
       </div>
@@ -208,15 +218,14 @@ function ActiveWorkout() {
         />
       ))}
 
-      <button
-        onClick={() => setPicking(true)}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent text-on-accent py-3 font-semibold"
-      >
-        <Plus size={20} /> Add Exercise
-      </button>
-      <button onClick={onDiscard} className="w-full rounded-xl bg-surface py-3 font-medium text-red-400">
-        Discard Workout
-      </button>
+      <div className="flex flex-col gap-2 px-5 py-4">
+        <button onClick={() => setPicking(true)} className={`flex w-full items-center justify-center gap-2 ${PRIMARY}`}>
+          <Plus size={18} /> Add Exercise
+        </button>
+        <button onClick={onDiscard} className="min-h-11 w-full border border-rpg-line-strong text-[13px] text-rpg-bad">
+          Discard Workout
+        </button>
+      </div>
 
       <RestTimer />
       {/* Room to scroll the last set above the floating rest timer. */}
@@ -231,7 +240,7 @@ function ActiveWorkout() {
           }}
         />
       )}
-    </div>
+    </RpgScreen>
   );
 }
 
@@ -266,13 +275,16 @@ function SaveWorkout({
   }
 
   return (
-    <div>
-      <div className="sticky top-0 z-10 -mx-4 mb-4 flex items-center gap-2 bg-canvas px-2 py-2">
-        <button onClick={onBack} aria-label="Back to workout" className="p-1 text-accent">
-          <ChevronLeft size={28} />
-        </button>
-        <h1 className="flex-1 text-headline">Save Workout</h1>
-        <button onClick={onSave} className="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent">
+    <RpgScreen>
+      <div className="sticky top-0 z-10 flex items-end gap-3 border-b border-rpg-line bg-rpg-bg px-5 pb-3 pt-3">
+        <div className="min-w-0 flex-1">
+          <button onClick={onBack} className="-my-3 inline-flex min-h-11 items-center gap-0.5 text-xs text-rpg-accent">
+            <ChevronLeft size={14} aria-hidden />
+            Back to workout
+          </button>
+          <h1 className="font-rpg-head text-[28px] font-bold uppercase leading-tight">Save Workout</h1>
+        </div>
+        <button onClick={onSave} className={PRIMARY}>
           Save
         </button>
       </div>
@@ -286,9 +298,11 @@ function SaveWorkout({
         unit={profile.unit}
       />
 
-      <button onClick={onDiscard} className="mt-8 w-full rounded-xl bg-surface py-3 font-medium text-red-400">
-        Discard Workout
-      </button>
-    </div>
+      <div className="px-5 py-6">
+        <button onClick={onDiscard} className="min-h-11 w-full border border-rpg-line-strong text-[13px] text-rpg-bad">
+          Discard Workout
+        </button>
+      </div>
+    </RpgScreen>
   );
 }

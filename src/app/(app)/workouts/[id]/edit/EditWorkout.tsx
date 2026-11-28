@@ -8,6 +8,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useProfile } from "@/components/AuthProvider";
 import { ExerciseCard } from "@/components/ExerciseCard";
 import { ExercisePicker } from "@/components/ExercisePicker";
+import { RpgScreen } from "@/components/rpg/RpgScreen";
+import { PRIMARY, SECONDARY, SECTION_HEAD } from "@/components/settingsUi";
 import { Spinner } from "@/components/Spinner";
 import { WorkoutDetailsForm } from "@/components/WorkoutDetailsForm";
 import { alertDialog, errorDialog } from "@/lib/dialog";
@@ -69,9 +71,9 @@ export function EditWorkout() {
   if (!loaded) return <Spinner />;
   if (loaded.status === "missing" || !draft) {
     return (
-      <div className="py-10 text-center text-muted">
+      <div className="py-10 text-center text-sm text-rpg-muted">
         Workout not found.{" "}
-        <Link href="/profile" className="text-accent">
+        <Link href="/profile" className="text-rpg-accent">
           Back to your profile
         </Link>
       </div>
@@ -109,17 +111,17 @@ export function EditWorkout() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-2 bg-canvas px-2 py-2">
-        <Link href={back} aria-label="Cancel editing" className="p-1.5 text-muted">
-          <X size={24} />
-        </Link>
-        <h1 className="flex-1 text-headline">Edit Workout</h1>
-        <button
-          onClick={onSave}
-          disabled={!recordsReady}
-          className="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent disabled:opacity-50"
-        >
+    <RpgScreen>
+      {/* The RPG header, kept on screen: cancel as its small line, Save on the right. */}
+      <div className="sticky top-0 z-10 flex items-end gap-3 border-b border-rpg-line bg-rpg-bg px-5 pb-3 pt-3">
+        <div className="min-w-0 flex-1">
+          <Link href={back} aria-label="Cancel editing" className="-my-3 inline-flex min-h-11 items-center gap-1 text-xs text-rpg-muted">
+            <X size={14} aria-hidden />
+            Cancel
+          </Link>
+          <h1 className="font-rpg-head text-[28px] font-bold uppercase leading-tight">Edit Workout</h1>
+        </div>
+        <button onClick={onSave} disabled={!recordsReady} className={PRIMARY}>
           {recordsReady ? "Save" : "Loading..."}
         </button>
       </div>
@@ -133,7 +135,7 @@ export function EditWorkout() {
         unit={profile.unit}
       />
 
-      <h2 className="pt-4 text-title-3">Exercises</h2>
+      <h2 className={`${SECTION_HEAD} mt-4 border-t border-rpg-line`}>Exercises</h2>
       {draft.exercises.map((ex, i) => (
         <ExerciseCard
           key={ex.key}
@@ -147,12 +149,11 @@ export function EditWorkout() {
         />
       ))}
 
-      <button
-        onClick={() => setPicking(true)}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-surface py-3 font-semibold"
-      >
-        <Plus size={20} /> Add Exercise
-      </button>
+      <div className="px-5 py-4">
+        <button onClick={() => setPicking(true)} className={`flex w-full items-center justify-center gap-2 ${SECONDARY}`}>
+          <Plus size={18} /> Add Exercise
+        </button>
+      </div>
 
       {picking && (
         <ExercisePicker
@@ -164,6 +165,6 @@ export function EditWorkout() {
           }}
         />
       )}
-    </div>
+    </RpgScreen>
   );
 }

@@ -38,8 +38,8 @@ export function RestPicker({
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-footnote font-medium ${
-          on ? "bg-accent/15 text-accent" : "bg-surface-2 text-muted"
+        className={`inline-flex min-h-11 items-center gap-1.5 border px-3 text-xs ${
+          on ? "border-rpg-accent/60 text-rpg-accent" : "border-rpg-line-strong text-rpg-muted"
         }`}
       >
         <Timer size={15} />
@@ -57,16 +57,14 @@ export function RestPicker({
         onClick={(e) => {
           if (e.target === e.currentTarget) setOpen(false);
         }}
-        className="mb-0 mt-auto w-full max-w-none rounded-t-2xl bg-surface p-0 text-fg backdrop:bg-black/70 lg:m-auto lg:max-w-sm lg:rounded-2xl"
+        className="m-0 mx-auto mt-auto max-h-[88dvh] w-full max-w-[28rem] overflow-y-auto border border-b-0 border-rpg-line bg-rpg-bg p-0 font-rpg-body text-rpg-text backdrop:bg-rpg-bg/85"
       >
         {open && (
-          <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
-            {/* Grab handle: reads as a bottom sheet on phones. */}
-            <div aria-hidden className="mx-auto mb-3 h-1 w-9 rounded-full bg-surface-2 lg:hidden" />
-            <h2 id="rest-title" className="text-center text-headline">
+          <div className="px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+            <h2 id="rest-title" className="font-rpg-head text-2xl font-semibold uppercase">
               Rest timer
             </h2>
-            <p className="mb-4 truncate text-center text-subhead text-muted">{exerciseName}</p>
+            <p className="mb-4 truncate text-xs text-rpg-muted">{exerciseName}</p>
 
             <div className="grid grid-cols-5 gap-2">
               {REST_OPTIONS.map((sec) => {
@@ -80,8 +78,8 @@ export function RestPicker({
                       onChange(sec);
                       setOpen(false);
                     }}
-                    className={`rounded-xl py-3 text-callout font-semibold tabular-nums ${
-                      selected ? "bg-accent text-on-accent" : "bg-surface-2"
+                    className={`min-h-11 border text-[13px] font-semibold tabular-nums ${
+                      selected ? "border-rpg-accent bg-rpg-accent text-rpg-on-accent" : "border-rpg-line-strong"
                     }`}
                   >
                     {label(sec)}
@@ -90,13 +88,13 @@ export function RestPicker({
               })}
             </div>
 
-            <p className="mt-3 text-center text-footnote text-muted">
+            <p className="mt-3 text-[11px] text-rpg-muted">
               Starts counting down when you check off a set.
             </p>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="mt-3 w-full rounded-xl bg-surface-2 py-3 text-headline"
+              className="mt-3 min-h-11 w-full border border-rpg-line-strong text-[13px] text-rpg-text-2"
             >
               Done
             </button>

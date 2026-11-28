@@ -138,19 +138,19 @@ export function ExercisePicker({
   );
 
   return (
-    <div className="fixed inset-0 z-30 flex flex-col bg-canvas">
-      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col overflow-hidden px-4 pt-4">
-        <div className="mb-3 flex items-center justify-between">
-          <button onClick={onClose} className="text-muted">
+    <div className="fixed inset-0 z-30 flex flex-col bg-rpg-bg font-rpg-body text-rpg-text">
+      <div className="mx-auto flex w-full max-w-[28rem] flex-1 flex-col overflow-hidden">
+        <div className="flex items-center justify-between border-b border-rpg-line px-3 pt-[env(safe-area-inset-top)]">
+          <button onClick={onClose} className="min-h-11 px-2 text-[13px] text-rpg-muted">
             Cancel
           </button>
-          <h2 className="font-semibold">Add exercises</h2>
-          <button onClick={() => setCreating((c) => !c)} className="font-medium text-accent">
+          <h2 className="font-rpg-head text-xl font-semibold uppercase">Add exercises</h2>
+          <button onClick={() => setCreating((c) => !c)} className="min-h-11 px-2 text-[13px] font-medium text-rpg-accent">
             {creating ? "Close" : "Create"}
           </button>
         </div>
         {creating ? (
-          <div className="mb-3">
+          <div className="border-b border-rpg-line px-5 py-3">
             <CustomExerciseForm
               uid={uid}
               initialName={query}
@@ -163,17 +163,17 @@ export function ExercisePicker({
             />
           </div>
         ) : (
-          filters
+          <div className="border-b border-rpg-line px-5 py-3">{filters}</div>
         )}
-        <ul className="mt-3 flex-1 divide-y divide-line overflow-y-auto pb-24">
+        <ul className="flex-1 divide-y divide-rpg-line-soft overflow-y-auto pb-24">
           {results.map((ex) => (
             <PickerRow key={ex.id} exercise={ex} order={selected.findIndex((x) => x.id === ex.id)} onToggle={toggle} />
           ))}
           {results.length === 0 && (
-            <li className="space-y-3 py-8 text-center text-muted">
+            <li className="space-y-3 px-5 py-8 text-center text-sm text-rpg-muted">
               <p>No matches</p>
               {!creating && (
-                <button onClick={() => setCreating(true)} className="rounded-lg bg-surface px-4 py-2 text-accent">
+                <button onClick={() => setCreating(true)} className="min-h-11 border border-rpg-line-strong px-4 text-[13px] text-rpg-accent">
                   Create &quot;{query.trim() || "custom exercise"}&quot;
                 </button>
               )}
@@ -182,8 +182,8 @@ export function ExercisePicker({
         </ul>
       </div>
       {selected.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 mx-auto max-w-xl p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <button onClick={() => onAdd(selected)} className="w-full rounded-xl bg-accent text-on-accent py-3 font-semibold">
+        <div className="fixed inset-x-0 bottom-0 mx-auto max-w-[28rem] border-t border-rpg-line bg-rpg-bg px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+          <button onClick={() => onAdd(selected)} className="min-h-12 w-full bg-rpg-text text-[13px] font-semibold text-rpg-bg">
             Add {selected.length} exercise{selected.length > 1 && "s"}
           </button>
         </div>
@@ -206,7 +206,7 @@ const PickerRow = memo(function PickerRow({
     <li className={LIST_ROW}>
       <button
         onClick={() => onToggle(ex)}
-        className={`flex w-full items-center gap-3 px-2 py-3 text-left ${order >= 0 ? "bg-accent/15" : ""}`}
+        className={`flex w-full items-center gap-3 px-5 py-2.5 text-left text-sm ${order >= 0 ? "bg-rpg-accent/15" : ""}`}
       >
         <ExerciseThumb exerciseId={ex.id} />
         <span className="flex-1">
@@ -214,7 +214,7 @@ const PickerRow = memo(function PickerRow({
           <ExerciseMeta exercise={ex} />
         </span>
         {order >= 0 && (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-xs text-on-accent">
+          <span className="flex h-6 w-6 items-center justify-center bg-rpg-accent text-xs font-semibold text-rpg-on-accent">
             {order + 1}
           </span>
         )}

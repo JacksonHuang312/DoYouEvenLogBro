@@ -59,37 +59,40 @@ export function WorkoutDetailsForm({
     }
   }
 
-  const field = "w-full rounded-lg bg-surface-2 px-3 py-2.5 outline-none focus:ring-2 focus:ring-accent";
+  const field = "min-h-11 w-full border border-rpg-line-strong bg-rpg-bg px-3 py-2.5 text-sm text-rpg-text outline-none focus:border-rpg-accent";
 
   return (
-    <div className="space-y-5">
-      <input
-        aria-label="Workout title"
-        value={draft.name}
-        onChange={(e) => update((w) => ({ ...w, name: e.target.value }))}
-        maxLength={100}
-        placeholder="Workout title"
-        className="w-full bg-transparent text-title-2 outline-none placeholder:text-muted"
-      />
+    <div className="space-y-5 px-5 pt-4">
+      {/* The size sits on a wrapper: on touch screens fields are max(16px, 1em) of their parent (globals.css). */}
+      <div className="font-rpg-head text-2xl font-semibold uppercase">
+        <input
+          aria-label="Workout title"
+          value={draft.name}
+          onChange={(e) => update((w) => ({ ...w, name: e.target.value }))}
+          maxLength={100}
+          placeholder="Workout title"
+          className="w-full bg-transparent py-1.5 uppercase outline-none placeholder:text-rpg-muted"
+        />
+      </div>
 
-      <dl className={`grid border-y border-line py-3 ${preview.recordCount ? "grid-cols-4" : "grid-cols-3"}`}>
+      <dl className={`grid border-y border-rpg-line-soft py-3 ${preview.recordCount ? "grid-cols-4" : "grid-cols-3"}`}>
         <div>
-          <dt className="text-footnote text-muted">Duration</dt>
-          <dd className="text-headline tabular-nums">{formatShortDuration(durationMin * 60_000)}</dd>
+          <dt className="text-[11px] text-rpg-muted">Duration</dt>
+          <dd className="text-sm font-semibold tabular-nums">{formatShortDuration(durationMin * 60_000)}</dd>
         </div>
         <div>
-          <dt className="text-footnote text-muted">Volume</dt>
-          <dd className="text-headline tabular-nums">{formatVolume(unit, preview.volumeKg)}</dd>
+          <dt className="text-[11px] text-rpg-muted">Volume</dt>
+          <dd className="text-sm font-semibold tabular-nums">{formatVolume(unit, preview.volumeKg)}</dd>
         </div>
         <div>
-          <dt className="text-footnote text-muted">Sets</dt>
-          <dd className="text-headline tabular-nums">{preview.setCount}</dd>
+          <dt className="text-[11px] text-rpg-muted">Sets</dt>
+          <dd className="text-sm font-semibold tabular-nums">{preview.setCount}</dd>
         </div>
         {preview.recordCount ? (
           <div>
-            <dt className="text-footnote text-muted">Records</dt>
-            <dd className="flex items-center gap-1 text-headline tabular-nums">
-              <Trophy size={16} className="text-amber-400" />
+            <dt className="text-[11px] text-rpg-muted">Records</dt>
+            <dd className="flex items-center gap-1 text-sm font-semibold tabular-nums">
+              <Trophy size={15} className="text-rpg-legendary" />
               {preview.recordCount}
             </dd>
           </div>
@@ -98,7 +101,7 @@ export function WorkoutDetailsForm({
 
       <div className="grid grid-cols-[minmax(0,1fr)_7rem] gap-3">
         <label className="block">
-          <span className="mb-1 block text-footnote text-muted">Started</span>
+          <span className="mb-1 block text-[11px] text-rpg-muted">Started</span>
           <input
             type="datetime-local"
             value={toLocalInput(draft.startedAt)}
@@ -111,7 +114,7 @@ export function WorkoutDetailsForm({
           />
         </label>
         <label className="block">
-          <span className="mb-1 block text-footnote text-muted">Minutes</span>
+          <span className="mb-1 block text-[11px] text-rpg-muted">Minutes</span>
           <input
             type="number"
             inputMode="numeric"
@@ -125,14 +128,14 @@ export function WorkoutDetailsForm({
       </div>
 
       {draft.photo ? (
-        <figure className="relative overflow-hidden rounded-xl bg-surface">
+        <figure className="relative overflow-hidden bg-rpg-surface">
           <img src={draft.photo} alt="Workout photo" className="max-h-96 w-full object-contain" />
           <div className="absolute bottom-2 right-2 flex gap-2">
             <button
               type="button"
               disabled={busy}
               onClick={() => fileRef.current?.click()}
-              className="rounded-lg bg-black/70 px-3 py-1.5 text-subhead backdrop-blur"
+              className="min-h-11 border border-rpg-line-strong bg-rpg-bg px-3 text-[13px]"
             >
               {busy ? "Processing..." : "Change"}
             </button>
@@ -140,7 +143,7 @@ export function WorkoutDetailsForm({
               type="button"
               disabled={busy}
               onClick={() => update((w) => ({ ...w, photo: null }))}
-              className="rounded-lg bg-black/70 px-3 py-1.5 text-subhead text-red-400 backdrop-blur"
+              className="min-h-11 border border-rpg-line-strong bg-rpg-bg px-3 text-[13px] text-rpg-bad"
             >
               Remove
             </button>
@@ -151,23 +154,23 @@ export function WorkoutDetailsForm({
           type="button"
           disabled={busy}
           onClick={() => fileRef.current?.click()}
-          className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line py-8 text-muted"
+          className="flex w-full flex-col items-center justify-center gap-2 border border-dashed border-rpg-line-strong py-8 text-rpg-muted"
         >
           <ImagePlus size={28} />
-          <span className="text-subhead">{busy ? "Processing..." : "Add a photo"}</span>
+          <span className="text-[13px]">{busy ? "Processing..." : "Add a photo"}</span>
         </button>
       )}
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
 
       <label className="block">
-        <span className="mb-1 block text-footnote text-muted">Description</span>
+        <span className="mb-1 block text-[11px] text-rpg-muted">Description</span>
         <textarea
           value={draft.description ?? ""}
           onChange={(e) => update((w) => ({ ...w, description: e.target.value }))}
           maxLength={MAX_DESCRIPTION_LENGTH}
           rows={3}
           placeholder="How did it go? Leave some notes here..."
-          className={`${field} resize-none field-sizing-content min-h-24 placeholder:text-muted`}
+          className={`${field} resize-none field-sizing-content min-h-24 placeholder:text-rpg-muted`}
         />
       </label>
     </div>

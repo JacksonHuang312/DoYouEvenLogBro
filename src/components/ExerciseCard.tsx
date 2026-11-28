@@ -17,10 +17,10 @@ import { SetPicker } from "./SetPicker";
 import { ExerciseThumb } from "./ui";
 
 const SET_TYPE_STYLE: Record<SetType, string> = {
-  normal: "bg-surface-2 text-fg",
-  warmup: "bg-amber-500/20 text-amber-400",
-  drop: "bg-purple-500/20 text-purple-400",
-  failure: "bg-red-500/20 text-red-400",
+  normal: "bg-rpg-surface-2 text-rpg-text",
+  warmup: "bg-rpg-warn/20 text-rpg-warn",
+  drop: "bg-rpg-epic/20 text-rpg-epic",
+  failure: "bg-rpg-bad/20 text-rpg-bad",
 };
 
 // Set | Previous | Weight | Reps | ✓ | delete. Fits a 360px phone; below that the
@@ -75,7 +75,7 @@ export const ExerciseCard = memo(function ExerciseCard({
     ex.sets.map((s) => (editing || s.done ? s : { ...s, reps: null })),
     ex.bests,
   );
-  const iconBtn = "rounded-lg p-2 text-muted active:bg-surface-2 disabled:opacity-30";
+  const iconBtn = "flex h-11 w-11 items-center justify-center text-rpg-muted active:bg-rpg-surface-2 disabled:opacity-30";
 
   async function onRemove() {
     const ok = await confirmDialog({
@@ -88,10 +88,11 @@ export const ExerciseCard = memo(function ExerciseCard({
   }
 
   return (
-    <section className="rounded-xl bg-surface p-3">
-      <div className="mb-2 flex items-center gap-1">
+    // One exercise per section, ruled off by a hairline like the RPG screens (GAME_DESIGN.md 13.41).
+    <section className="border-b border-rpg-line px-5 py-4">
+      <div className="mb-2 flex items-center gap-0.5">
         <ExerciseThumb exerciseId={ex.exerciseId} size={40} />
-        <h2 className="ml-2 min-w-0 flex-1 truncate text-xl font-semibold normal-case text-accent">{ex.name}</h2>
+        <h2 className="ml-2 min-w-0 flex-1 truncate font-rpg-body text-base font-semibold normal-case text-rpg-accent">{ex.name}</h2>
         <button aria-label="Move up" disabled={isFirst} className={iconBtn} onClick={() => update((w) => Draft.moveExercise(w, ex.key, -1))}>
           <ArrowUp size={18} />
         </button>
@@ -118,12 +119,12 @@ export const ExerciseCard = memo(function ExerciseCard({
       )}
 
       <div className={editing ? EDIT_GRID : GRID}>
-        <span className="text-center text-xs text-muted">SET</span>
-        {!editing && <span className="text-xs text-muted max-[359px]:hidden">PREVIOUS</span>}
-        <span className="text-center text-xs text-muted">{unit === "lb" ? "LBS" : "KG"}</span>
-        <span className="text-center text-xs text-muted">REPS</span>
+        <span className="text-center text-[11px] text-rpg-muted">SET</span>
+        {!editing && <span className="text-[11px] text-rpg-muted max-[359px]:hidden">PREVIOUS</span>}
+        <span className="text-center text-[11px] text-rpg-muted">{unit === "lb" ? "LBS" : "KG"}</span>
+        <span className="text-center text-[11px] text-rpg-muted">REPS</span>
         {!editing && (
-          <span className="flex justify-center text-muted">
+          <span className="flex justify-center text-rpg-muted">
             <Check size={14} />
           </span>
         )}
@@ -138,7 +139,7 @@ export const ExerciseCard = memo(function ExerciseCard({
                 aria-label={`Set ${labels[i]}, ${set.type}${set.rpe != null ? `, ${effortLong(set.rpe, effortScale)}` : ""}${records[i] ? ", personal record" : ""}. Tap to change type or effort`}
                 aria-haspopup="dialog"
                 onClick={() => setPicking(set.key)}
-                className={`relative flex h-10 flex-col items-center justify-center rounded-md font-semibold leading-none ${SET_TYPE_STYLE[set.type]}`}
+                className={`relative flex h-11 flex-col items-center justify-center font-semibold leading-none ${SET_TYPE_STYLE[set.type]}`}
               >
                 {labels[i]}
                 {set.rpe != null && (
@@ -147,13 +148,13 @@ export const ExerciseCard = memo(function ExerciseCard({
                   </span>
                 )}
                 {records[i] && (
-                  <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-black">
+                  <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-rpg-legendary text-rpg-bg">
                     <Trophy size={11} strokeWidth={2.5} />
                   </span>
                 )}
               </button>
               {!editing && (
-                <span className="truncate text-sm text-muted max-[359px]:hidden">
+                <span className="truncate text-xs text-rpg-muted max-[359px]:hidden">
                   {prev ? `${prevWeight ?? "BW"} × ${prev.reps}` : "-"}
                 </span>
               )}
@@ -166,22 +167,22 @@ export const ExerciseCard = memo(function ExerciseCard({
                 onChange={(v) =>
                   update((w) => Draft.updateSet(w, ex.key, set.key, { weightKg: v == null ? null : toKg(unit, v) }))
                 }
-                className="h-10"
+                className="h-11"
               />
               <NumberCell
                 label="Reps"
                 value={set.reps}
                 placeholder={prev ? String(prev.reps) : undefined}
                 onChange={(v) => update((w) => Draft.updateSet(w, ex.key, set.key, { reps: v }))}
-                className="h-10"
+                className="h-11"
               />
               {!editing && (
                 <button
                   aria-label={set.done ? "Mark set not done" : "Mark set done"}
                   aria-pressed={set.done}
                   onClick={() => update((w) => Draft.toggleDone(w, ex.key, set.key))}
-                  className={`flex h-10 items-center justify-center rounded-md ${
-                    set.done ? "bg-accent text-on-accent" : "bg-surface-2 text-muted"
+                  className={`flex h-11 items-center justify-center ${
+                    set.done ? "bg-rpg-accent text-rpg-on-accent" : "bg-rpg-surface-2 text-rpg-muted"
                   }`}
                 >
                   <Check size={18} strokeWidth={3} />
@@ -190,7 +191,7 @@ export const ExerciseCard = memo(function ExerciseCard({
               <button
                 aria-label="Delete set"
                 onClick={() => update((w) => Draft.removeSet(w, ex.key, set.key))}
-                className="flex h-10 items-center justify-center rounded-md text-muted/60 active:text-red-400"
+                className="flex h-11 items-center justify-center text-rpg-muted active:text-rpg-bad"
               >
                 <X size={16} />
               </button>
@@ -215,7 +216,7 @@ export const ExerciseCard = memo(function ExerciseCard({
 
       <button
         onClick={() => update((w) => Draft.addSet(w, ex.key))}
-        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-surface-2 py-2.5 text-sm font-medium"
+        className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 border border-rpg-line-strong text-[13px] text-rpg-text-2"
       >
         <Plus size={16} /> Add Set
       </button>

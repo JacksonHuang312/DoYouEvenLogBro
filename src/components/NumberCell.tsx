@@ -51,7 +51,7 @@ export function NumberCell({
         setSynced(n);
         onChange(n);
       }}
-      className={`w-full rounded-md bg-surface-2 px-1 py-1.5 text-center tabular-nums outline-none placeholder:text-muted/60 focus:ring-2 focus:ring-accent ${className}`}
+      className={`w-full bg-rpg-surface-2 px-1 py-1.5 text-center tabular-nums text-rpg-text outline-none placeholder:text-rpg-muted/70 focus:ring-2 focus:ring-rpg-accent ${className}`}
     />
   );
 }

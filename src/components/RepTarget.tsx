@@ -44,23 +44,23 @@ export function RepTarget({
 
   if (open) {
     return (
-      <div className="mb-3 rounded-lg bg-surface-2/50 p-2 text-sm">
+      <div className="mb-3 border border-rpg-line-soft p-2 text-sm">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-muted">Target reps</span>
+          <span className="text-rpg-muted">Target reps</span>
           <div className="w-14">
             <NumberCell label={`Minimum reps for ${ex.name}`} placeholder="min" value={min} onChange={setMin} className="min-h-11" />
           </div>
-          <span className="text-muted">to</span>
+          <span className="text-rpg-muted">to</span>
           <div className="w-14">
             <NumberCell label={`Maximum reps for ${ex.name}`} placeholder="max" value={max} onChange={setMax} className="min-h-11" />
           </div>
         </div>
         {problem && (
-          <p role="alert" className="mt-2 text-red-400">
+          <p role="alert" className="mt-2 text-rpg-bad">
             {problem}
           </p>
         )}
-        <p className="mt-2 text-xs text-muted">
+        <p className="mt-2 text-[11px] leading-snug text-rpg-muted">
           {savesToRoutine
             ? "Saved to your routine for next time. Leave both empty to clear it."
             : "This workout didn't start from a routine, so it only lasts for this workout. Leave both empty to clear it."}
@@ -69,11 +69,11 @@ export function RepTarget({
           <button
             onClick={save}
             disabled={!!problem}
-            className="min-h-11 flex-1 rounded-lg bg-accent px-3 font-medium text-on-accent disabled:opacity-40"
+            className="min-h-11 flex-1 bg-rpg-text px-3 text-[13px] font-semibold text-rpg-bg disabled:opacity-40"
           >
             Save
           </button>
-          <button onClick={() => setOpen(false)} className="min-h-11 flex-1 rounded-lg bg-surface-2 px-3">
+          <button onClick={() => setOpen(false)} className="min-h-11 flex-1 border border-rpg-line-strong px-3 text-[13px] text-rpg-text-2">
             Cancel
           </button>
         </div>
@@ -85,24 +85,24 @@ export function RepTarget({
     <div className="mb-3 text-sm">
       {range ? (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-muted">
+          <span className="text-rpg-muted">
             Target{" "}
-            <span className="font-medium text-fg">
+            <span className="font-medium text-rpg-text">
               {range.repMin}–{range.repMax}
             </span>{" "}
             reps
           </span>
-          <button aria-label={`Edit target reps for ${ex.name}`} onClick={openEditor} className="min-h-11 rounded-lg px-3 text-accent">
+          <button aria-label={`Edit target reps for ${ex.name}`} onClick={openEditor} className="min-h-11 px-3 text-[13px] text-rpg-accent">
             Edit
           </button>
         </div>
       ) : (
-        <button aria-label={`Set target reps for ${ex.name}`} onClick={openEditor} className="min-h-11 rounded-lg text-accent">
+        <button aria-label={`Set target reps for ${ex.name}`} onClick={openEditor} className="min-h-11 text-[13px] text-rpg-accent">
           Set target reps
         </button>
       )}
       {hint && (
-        <p data-hint={hint.kind} className="text-muted">
+        <p data-hint={hint.kind} className="text-xs text-rpg-muted">
           {hint.text}
         </p>
       )}
