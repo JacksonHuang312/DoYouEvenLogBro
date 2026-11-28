@@ -1023,3 +1023,6 @@ The rest of Jackson's picker request (13.40 did the filters). The New exercise f
 - **RPG look:** a Barlow NEW EXERCISE heading with no filled card (it sits in the screen's own hairline section), a square RPG name field, Cancel outlined and Create exercise as the primary button; the photo buttons (Take Photo, Upload, Remove) are outlined and 44px.
 - The shared bottom sheet's close button is now `type="button"`, so closing a sheet opened inside a form never submits it.
 - Checked at 390px in dark and light mode, with the muscle sheet open. Lint, `tsc`, vitest and the exercises (a new step: create a custom exercise through both sheets, the form fits and its controls are 44px), routines and workout-targets e2e specs pass.
+
+### 13.51 Home's desktop side panel stays gone (decided 2026-11-28)
+Jackson saw Home at 1280px before and after 13.39 (the right-hand panel with avatar, counts, latest activity and Start workout, against today's single column) and chose to keep it gone: on a computer Home is one column like the RPG tabs, and everything the panel had is in the sidebar and on the profile. No code change.
