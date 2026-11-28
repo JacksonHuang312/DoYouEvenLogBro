@@ -989,3 +989,9 @@ Phase 8 (9.1), the ninth and last of the old screens on Jackson's list: Profile 
 - The RPG tab header ("‹ Profile", CALENDAR), the week-streak and rest-days line (the flame in the RPG warn colour) and the weekday row stay on screen while the months scroll; each month is a Barlow section heading over the day grid on faint hairlines; workout days stay as round accent circles with the workout's name below, today in the accent.
 - New e2e spec `e2e/social.e2e.ts` (13.43 to 13.45): search finds a followed rival with Following; the hero's Following list with its back link; Follow requests' empty message; the calendar's streak line and a workout day link; no overflow and 44px tap targets at 390px.
 - Checked at 390px in dark and light mode with a dozen seeded workouts (emulator data only). Lint, `tsc`, vitest and the social and leaderboards e2e specs pass.
+
+### 13.46 Light mode pass, part 1: the date field (built 2026-11-28)
+Jackson's step 2: every screen checked in light mode at 390px (Train, Quests, Battle with a fight's replay and result, the Hero tabs and a gear sheet, Leaderboards, and all the restyled screens of 13.37 to 13.45).
+- **Fixed:** the Started date and time field on Save and Edit workout forced a dark colour scheme, so in light mode its calendar icon was white on a light field and its picker opened dark. It now follows the page's own mode.
+- **Measured, not changed yet (a palette proposal for Jackson):** text passes 4.5:1 on the page in light mode, but outlined buttons' borders are 1.6:1, the XP bar's track is 1.3:1, the warm-up / drop / failure set labels on their tinted chips are 3.5 to 4.0:1, and green, gold and red on the grey fields are about 4.1:1. Empty equipment slots stay as near-black tiles.
+- Lint, `tsc`, vitest and the workout-targets and effort e2e specs pass.

@@ -110,7 +110,7 @@ export function WorkoutDetailsForm({
               const t = new Date(e.target.value).getTime();
               if (!Number.isNaN(t)) update((w) => ({ ...w, startedAt: t }));
             }}
-            className={`${field} [color-scheme:dark]`}
+            className={field}
           />
         </label>
         <label className="block">
