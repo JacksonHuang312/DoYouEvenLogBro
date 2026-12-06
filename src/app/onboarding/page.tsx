@@ -21,7 +21,7 @@ export default function Onboarding() {
 
   useEffect(() => {
     if (loading) return;
-    if (!user) router.replace("/");
+    if (!user) router.replace("/signin");
     else if (profile) router.replace("/train");
   }, [loading, user, profile, router]);
 

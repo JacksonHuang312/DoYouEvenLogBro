@@ -1026,3 +1026,11 @@ The rest of Jackson's picker request (13.40 did the filters). The New exercise f
 
 ### 13.51 Home's desktop side panel stays gone (decided 2026-11-28)
 Jackson saw Home at 1280px before and after 13.39 (the right-hand panel with avatar, counts, latest activity and Start workout, against today's single column) and chose to keep it gone: on a computer Home is one column like the RPG tabs, and everything the panel had is in the sidebar and on the profile. No code change.
+
+### 13.52 Landing page (built 2026-12-05)
+Signed-out visitors now see a landing page at `/` (`src/app/page.tsx`); the sign-in screen that used to be there moved to `/signin`.
+- **Sections:** hero ("Lift real weight. Level a real hero.") with a workout card whose sets add to stats and end in a Kingsbane drop; Train. Grow. Fight. (logged sets, the radar chart against last month, Grond's health bar); loot from Common to Mythic and four named mythics; four weekly bosses with their epithets and three party raids; "It's a proper logger first" (routines, rest timer, history and PRs, calendar); no global leaderboard; a closing "Do you even log, bro?" button. Names, boss lines and icons are the game's own; the example numbers are made up. The loot tiles all show the placeholder gem until the real gear icons are back (13.20).
+- **Buttons:** Sign in goes to `/signin`; Create free account and Start your hero go to `/signin?mode=signup`, which opens on Create account.
+- **Signed-in users** never see it: `LandingGate` sends them to Train (or onboarding without a profile), as `/` did before. Signed-out visits to app pages and onboarding now go to `/signin` instead of `/`.
+- **Home-screen name:** the short name for Add to Home Screen is DYELB (was Log Bro); the full name stays Do You Even Log Bro.
+- Checked at 390px: no overflow, every link 44px. Lint, `tsc`, vitest and a new `landing` e2e spec pass. The other e2e specs weren't run (no Java on this machine for the emulators).

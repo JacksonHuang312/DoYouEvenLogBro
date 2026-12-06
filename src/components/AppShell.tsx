@@ -18,7 +18,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (loading) return;
-    if (!user) router.replace("/");
+    if (!user) router.replace("/signin");
     else if (!profile) router.replace("/onboarding");
   }, [loading, user, profile, router]);
 
