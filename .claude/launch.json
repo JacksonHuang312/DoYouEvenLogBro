@@ -3,6 +3,7 @@
   "configurations": [
     { "name": "gear-sheet", "runtimeExecutable": "npx", "runtimeArgs": ["next", "dev", "-p", "3111"], "port": 3111 },
     { "name": "emulators", "runtimeExecutable": "npm", "runtimeArgs": ["run", "emulators"], "port": 8080 },
-    { "name": "dev-emu", "runtimeExecutable": "node", "runtimeArgs": ["scripts/dev-emulator.mjs"], "port": 3200 }
+    { "name": "dev-emu", "runtimeExecutable": "node", "runtimeArgs": ["scripts/dev-emulator.mjs"], "port": 3200 },
+    { "name": "landing", "runtimeExecutable": "node", "runtimeArgs": ["-e", "process.env.NEXT_PUBLIC_FIREBASE_API_KEY='demo-key';require('child_process').spawn('node',['scripts/dev-emulator.mjs'],{stdio:'inherit',shell:true})"], "port": 3200 }
   ]
 }

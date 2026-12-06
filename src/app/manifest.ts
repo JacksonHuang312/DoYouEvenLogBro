@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Do You Even Log Bro?",
-    short_name: "Log Bro",
+    short_name: "DYELB",
     description: "Free workout tracker: log sets, reps and weight.",
     start_url: "/train",
     scope: "/",

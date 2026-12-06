@@ -27,10 +27,10 @@ export const metadata: Metadata = {
     images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "Mint dumbbell logo" }],
   },
   twitter: { card: "summary" },
-  applicationName: "Log Bro",
+  applicationName: "DYELB",
   // Home-screen app on iPhone: full-screen, no Safari bars. "black" (not "black-translucent")
   // keeps pages below the status bar, so sticky headers pinned at top: 0 never sit under the clock.
-  appleWebApp: { capable: true, title: "Log Bro", statusBarStyle: "black" },
+  appleWebApp: { capable: true, title: "DYELB", statusBarStyle: "black" },
   formatDetection: { telephone: false },
 };
 
