@@ -1,8 +1,8 @@
 "use client";
 
 import { Eye, EyeOff } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { use, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Spinner } from "@/components/Spinner";
 import { GoogleMark } from "@/components/ui";
@@ -17,11 +17,27 @@ import type { Unit } from "@/lib/types";
 
 type Mode = "signin" | "signup";
 
-/** Sign in or create an account. The landing page's sign-up buttons link here with ?mode=signup. */
-export default function SignIn({ searchParams }: PageProps<"/signin">) {
+/**
+ * Sign in or create an account. The landing page's sign-up buttons link here with ?mode=signup.
+ * Reading the URL must sit inside Suspense (cacheComponents), or the production build can't prerender
+ * the page; the prerendered fallback is the same spinner the page shows while auth loads.
+ */
+export default function SignIn() {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <SignInFromUrl />
+    </Suspense>
+  );
+}
+
+function SignInFromUrl() {
+  return <SignInForm initialMode={useSearchParams().get("mode") === "signup" ? "signup" : "signin"} />;
+}
+
+function SignInForm({ initialMode }: { initialMode: Mode }) {
   const { user, profile, loading, signIn } = useAuth();
   const router = useRouter();
-  const [mode, setMode] = useState<Mode>(use(searchParams).mode === "signup" ? "signup" : "signin");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
