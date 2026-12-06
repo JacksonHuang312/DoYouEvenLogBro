@@ -1,7 +1,7 @@
 import { withRepRange, type RepRange } from "./game/progression";
 import { isValidRpe } from "./effort";
 import type { ExerciseBests } from "./records";
-import type { Exercise, LoggedSet, Routine, SetType, Workout } from "./types";
+import type { Exercise, LoggedExercise, LoggedSet, Routine, SetType, Workout } from "./types";
 
 /** The in-progress workout. Lives in localStorage until finished, then becomes a Workout. */
 export interface DraftWorkout {
@@ -36,6 +36,8 @@ export interface DraftExercise {
   stepKg?: number;
   /** Your bests before this workout, for spotting records. Undefined until history loads. */
   bests?: ExerciseBests;
+  /** Notes for this exercise in this workout, shown under its name (13.53). */
+  note?: string;
 }
 
 export interface DraftSet {
@@ -219,6 +221,11 @@ export function setRpe(w: DraftWorkout, exKey: string, setKey: string, rpe: numb
   return mapSet(w, exKey, setKey, (s) => ({ ...s, rpe }));
 }
 
+/** Sets an exercise's notes for this workout. Longer text is cut to MAX_EXERCISE_NOTE_LENGTH. */
+export function setNote(w: DraftWorkout, exKey: string, note: string): DraftWorkout {
+  return mapExercise(w, exKey, (e) => ({ ...e, note: note.slice(0, MAX_EXERCISE_NOTE_LENGTH) }));
+}
+
 /** Toggles a set's done state. Completing a set starts that exercise's rest timer. */
 export function toggleDone(w: DraftWorkout, exKey: string, setKey: string): DraftWorkout {
   const ex = w.exercises.find((e) => e.key === exKey);
@@ -268,6 +275,9 @@ export function setLabels(sets: { type: SetType }[]): string[] {
 /** Must match the limit in firestore.rules. */
 export const MAX_DESCRIPTION_LENGTH = 1000;
 
+/** The longest exercise note. firestore.rules can't check list items, so the client enforces it. */
+export const MAX_EXERCISE_NOTE_LENGTH = 500;
+
 /** A saved workout as an editable draft. Every set counts as done; there's no rest timer. */
 export function draftFromWorkout(workout: Workout, photo: string | null): DraftWorkout {
   return {
@@ -281,6 +291,7 @@ export function draftFromWorkout(workout: Workout, photo: string | null): DraftW
       restSec: 0,
       sets: e.sets.map((s) => ({ key: newKey(), type: s.type, weightKg: s.weightKg, reps: s.reps, done: true, rpe: s.rpe ?? null })),
       previous: null,
+      ...(e.note ? { note: e.note } : {}),
     })),
     restEndsAt: null,
     restTotalSec: 0,
@@ -295,9 +306,11 @@ export function draftFromWorkout(workout: Workout, photo: string | null): DraftW
  */
 export function toWorkout(w: DraftWorkout, endedAt = Date.now(), { requireDone = true } = {}): Workout {
   const exercises = w.exercises
-    .map((e) => ({
+    .map<LoggedExercise>((e) => ({
       exerciseId: e.exerciseId,
       name: e.name,
+      // Like the description, a blank note is left out rather than saved empty.
+      ...(e.note?.trim() ? { note: e.note.trim().slice(0, MAX_EXERCISE_NOTE_LENGTH) } : {}),
       sets: e.sets
         .filter((s) => (s.done || !requireDone) && s.reps != null && s.reps > 0)
         // RPE is left out when blank: Firestore refuses undefined.

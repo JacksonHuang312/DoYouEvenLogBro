@@ -144,6 +144,9 @@ service cloud.firestore {
             && data.name is string && data.name.size() <= 100
             && data.startedAt is number
             && data.endedAt is number && data.endedAt >= data.startedAt
+            // Rules can't loop over list items, so each exercise's fields (name, sets, and the
+            // optional note from 13.53) aren't checked here; the client caps a note at
+            // MAX_EXERCISE_NOTE_LENGTH (500) in src/lib/draft.ts and the 1 MiB doc limit bounds the rest.
             && data.exercises is list && data.exercises.size() <= 50
             && data.exerciseIds is list && data.exerciseIds.size() <= 50
             && data.volumeKg is number

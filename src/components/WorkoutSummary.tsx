@@ -97,6 +97,12 @@ export function WorkoutDescription({ workout }: { workout: Workout }) {
   return <p className="whitespace-pre-line break-words text-body">{workout.description}</p>;
 }
 
+/** An exercise's notes from that workout (13.53), read-only under its name. Nothing when empty. */
+export function ExerciseNote({ note, className = "" }: { note?: string; className?: string }) {
+  if (!note) return null;
+  return <p className={`whitespace-pre-line break-words text-sm text-rpg-muted ${className}`}>{note}</p>;
+}
+
 /** A workout shown like a Hevy feed post: author, title, stats, exercise preview. `profile` is the author. */
 export function WorkoutPost({
   workout,

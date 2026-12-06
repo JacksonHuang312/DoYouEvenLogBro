@@ -53,6 +53,8 @@ export interface LoggedSet {
 export interface LoggedExercise {
   exerciseId: string;
   name: string;
+  /** Notes for this exercise in this workout (13.53). Omitted when empty; at most MAX_EXERCISE_NOTE_LENGTH. */
+  note?: string;
   sets: LoggedSet[];
 }
 

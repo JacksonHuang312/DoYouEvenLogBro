@@ -479,6 +479,14 @@ describe("shared workouts, likes and comments", () => {
     await assertSucceeds(getDoc(doc(anon(), "users", "alice", "workouts", "w1", "photos", "main")));
   });
 
+  test("a workout can carry notes on each exercise", async () => {
+    await seedUser("alice", "alice", 30);
+    const db = dbAs("alice");
+    const exercises = [{ ...workout.exercises[0], note: "Slow negatives, chin over the bar" }];
+    await assertSucceeds(setDoc(workoutRef(db), { ...workout, exercises }));
+    await assertSucceeds(getDoc(workoutRef(anon())));
+  });
+
   test("a workout can carry personal records", async () => {
     await seedUser("alice", "alice", 30);
     const db = dbAs("alice");

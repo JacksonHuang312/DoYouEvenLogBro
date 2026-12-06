@@ -11,7 +11,7 @@ import { TabHeader } from "@/components/rpg/TabHeader";
 import { SECTION, SECTION_HEAD } from "@/components/settingsUi";
 import { Spinner } from "@/components/Spinner";
 import { ExerciseThumb } from "@/components/ui";
-import { formatSet, SetList } from "@/components/WorkoutSummary";
+import { ExerciseNote, formatSet, SetList } from "@/components/WorkoutSummary";
 import { PhotoPicker } from "@/components/PhotoPicker";
 import { deleteCustomExercise, setCustomExerciseImage } from "@/lib/customExercises";
 import { confirmDialog, errorDialog } from "@/lib/dialog";
@@ -39,6 +39,8 @@ export function ExerciseDetail() {
   const sessions = (history ?? []).map((w) => ({
     workout: w,
     sets: w.exercises.filter((e) => e.exerciseId === id).flatMap((e) => e.sets),
+    // That workout's notes for this exercise (13.53); one per copy if it was logged twice.
+    notes: w.exercises.filter((e) => e.exerciseId === id && e.note).map((e) => e.note!),
   }));
   const heaviest = sessions
     .flatMap((s) => s.sets)
@@ -105,11 +107,14 @@ export function ExerciseDetail() {
         {!history && !error && <Spinner />}
         {history?.length === 0 && <p className="px-5 pb-4 text-sm text-rpg-muted">Not logged yet.</p>}
         <div className="divide-y divide-rpg-line-soft">
-          {sessions.map(({ workout, sets }) => (
+          {sessions.map(({ workout, sets, notes }) => (
             <Link key={workout.id} href={workoutPath(profile.uid, workout.id)} className="block px-5 py-3 text-sm">
               <div className="mb-2 text-xs text-rpg-muted">
                 {workout.name} · {formatDate(workout.startedAt)}
               </div>
+              {notes.map((note, i) => (
+                <ExerciseNote key={i} note={note} className="mb-2" />
+              ))}
               <SetList sets={sets} unit={profile.unit} />
             </Link>
           ))}

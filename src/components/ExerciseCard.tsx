@@ -104,6 +104,18 @@ export const ExerciseCard = memo(function ExerciseCard({
         </button>
       </div>
 
+      {/* Hevy-style notes under the name (13.53): grows as you type, saved with the workout. */}
+      <textarea
+        aria-label={`Notes for ${ex.name}`}
+        value={ex.note ?? ""}
+        onChange={(e) => update((w) => Draft.setNote(w, ex.key, e.target.value))}
+        maxLength={Draft.MAX_EXERCISE_NOTE_LENGTH}
+        rows={1}
+        placeholder="Add notes here..."
+        // Pulled out by its padding so the text lines up with the thumbnail, with room when focused.
+        className="-mx-2 mb-2 block min-h-11 w-[calc(100%+1rem)] resize-none bg-transparent px-2 py-2.5 text-sm text-rpg-text outline-none field-sizing-content placeholder:text-rpg-muted focus:bg-rpg-surface-2"
+      />
+
       {!editing && (
         <div className="mb-3">
           <RestPicker

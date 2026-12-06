@@ -1034,3 +1034,11 @@ Signed-out visitors now see a landing page at `/` (`src/app/page.tsx`); the sign
 - **Signed-in users** never see it: `LandingGate` sends them to Train (or onboarding without a profile), as `/` did before. Signed-out visits to app pages and onboarding now go to `/signin` instead of `/`.
 - **Home-screen name:** the short name for Add to Home Screen is DYELB (was Log Bro); the full name stays Do You Even Log Bro.
 - Checked at 390px: no overflow, every link 44px. Lint, `tsc`, vitest and a new `landing` e2e spec pass. The other e2e specs weren't run (no Java on this machine for the emulators).
+
+### 13.53 Exercise notes (built 2026-12-05)
+Each exercise in a workout can have its own note, as in Hevy.
+- **While logging:** a note field sits just under the exercise name, with the placeholder "Add notes here...". It starts one line tall (44px), grows as you type, and keeps line breaks. Flat and borderless in the RPG body font; it gets the surface colour while focused. Up to 500 characters (`MAX_EXERCISE_NOTE_LENGTH` in `src/lib/draft.ts`). One note per exercise in that workout; it isn't copied to the routine or to the next workout.
+- **Saved:** as `note` on the exercise inside the workout (`LoggedExercise.note`), trimmed, and left out when blank. Editing a saved workout shows the note in the same field so it can be changed.
+- **Shown read-only** in muted text under the exercise name on the workout page (`/w/[uid]/[id]`, which the profile, Home feed and shared links open) and under that workout's line in the exercise's history. Nothing shows when there's no note. The feed card's short exercise list doesn't show notes.
+- **Rules:** `firestore.rules` can't check items inside the exercises list, so the note's length is enforced by the app, not the rules; the rules test checks a workout with a note saves and opens from a link.
+- Checked at 390px in dark and light mode: no overflow, the field is 44px tall when empty. Lint, `tsc` and vitest pass (new draft tests for saving, trimming, the cap and editing). New `exercise-notes` e2e spec (write a note, save, see it on the saved workout and in edit) and the rules test weren't run here (no Java for the emulators).

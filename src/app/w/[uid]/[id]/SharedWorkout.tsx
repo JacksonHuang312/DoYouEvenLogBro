@@ -11,7 +11,7 @@ import { FollowButton } from "@/components/Follow";
 import { SocialBar } from "@/components/SocialBar";
 import { Spinner } from "@/components/Spinner";
 import { Avatar, ExerciseThumb } from "@/components/ui";
-import { SetList, WorkoutDescription, WorkoutPhoto, WorkoutStats } from "@/components/WorkoutSummary";
+import { ExerciseNote, SetList, WorkoutDescription, WorkoutPhoto, WorkoutStats } from "@/components/WorkoutSummary";
 import { confirmDialog, errorDialog } from "@/lib/dialog";
 import { profilePath } from "@/lib/follows";
 import { formatDayAndTime } from "@/lib/format";
@@ -187,6 +187,7 @@ function WorkoutView({ author, workout }: { author: UserProfile; workout: Workou
               ) : (
                 <div className="mb-3 flex items-center gap-3">{header}</div>
               )}
+              <ExerciseNote note={ex.note} className="mb-3" />
               <div className="mb-1 flex gap-4 px-2 text-xs uppercase text-muted">
                 <span className="w-5 text-center">Set</span>
                 <span>Weight & Reps</span>
